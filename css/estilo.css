@@ -260,3 +260,178 @@ body.menu #hud, body.menu #progresso, body.menu #carga, body.menu #ajuda { displ
   opacity: 0.7;
   pointer-events: none;
 }
+
+
+
+/* ==================================================
+   HUD — BLOCO DE VIDAS
+   ================================================== */
+
+#hud {
+  position: absolute;
+  left: calc((100vw - min(100vw, 160vh)) / 2 + 16px);
+  top: 12px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+#hudIconeNave {
+  position: relative;
+  width: 86px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+
+  background:
+    linear-gradient(180deg, rgba(20, 34, 56, 0.96), rgba(8, 14, 28, 0.98));
+  border: 1px solid rgba(116, 196, 255, 0.35);
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 0 18px rgba(43, 122, 184, 0.18),
+    0 8px 18px rgba(0,0,0,0.30);
+
+  overflow: hidden;
+}
+
+#hudIconeNave::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(145, 223, 255, 0.10);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+
+.icone-falcao {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35))
+    drop-shadow(0 0 8px rgba(255, 180, 120, 0.10));
+}
+
+#hudCoracoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  min-height: 0;
+}
+
+.hud-coracao {
+  font-size: 30px;
+  line-height: 1;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.38),
+    0 0 8px rgba(255, 85, 135, 0.10);
+}
+
+.hud-coracao.ativo {
+  color: #ff6f8f;
+}
+
+.hud-coracao.vazio {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+#hudInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 0;
+}
+
+/* Pontuação */
+
+#hudPontuacao {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* Imagem representando a pontuação */
+
+.icone-pontos {
+  display: block;
+  width: 28px;
+  height: 28px;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+
+  filter: drop-shadow(
+    0 0 5px rgba(99, 217, 239, 0.20)
+  );
+}
+
+/* Valor da pontuação */
+
+#hudPontos {
+  color: #e1f4ff;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 0 10px rgba(99, 217, 239, 0.25);
+}
+
+@media (max-width: 700px) {
+  #hud {
+    gap: 12px;
+  }
+
+  #hudIconeNave {
+    width: 72px;
+    height: 60px;
+    padding: 5px;
+  }
+
+  .icone-falcao {
+    width: 54px;
+    height: 54px;
+  }
+
+  #hudInfo {
+    gap: 7px;
+  }
+
+  #hudCoracoes {
+    gap: 8px;
+  }
+
+  .hud-coracao {
+    font-size: 24px;
+  }
+
+  .icone-pontos {
+    width: 22px;
+    height: 22px;
+  }
+
+  #hudPontos {
+    font-size: 24px;
+  }
+}

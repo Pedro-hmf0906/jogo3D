@@ -437,23 +437,62 @@ export class Jogo {
     }
   }
 
+  
   atualizarHud() {
-    const hud = document.getElementById('hud');
+    const coracoes = document.getElementById('hudCoracoes');
+    const hudPontos = document.getElementById('hudPontos');
     const fim = document.getElementById('fim');
     const vit = document.getElementById('vitoria');
-    if (hud) hud.textContent = `Vidas: ${'♥'.repeat(Math.max(0, this.vidas))}   ·   Pontos: ${this.pontos}   ·   Batidas: ${this.colisoes}`;
+
+    // Vidas
+    if (coracoes) {
+      const maxVidas = this.cfg.vidas;
+
+      // Cria os corações quando necessário.
+      if (coracoes.children.length !== maxVidas) {
+        coracoes.innerHTML = '';
+
+        for (let i = 0; i < maxVidas; i++) {
+          const span = document.createElement('span');
+          span.className = 'hud-coracao';
+          span.textContent = '♥';
+          coracoes.appendChild(span);
+        }
+      }
+
+      // Atualiza o estado de cada coração.
+      for (let i = 0; i < maxVidas; i++) {
+        const ativo = i < this.vidas;
+
+        coracoes.children[i].classList.toggle('ativo', ativo);
+        coracoes.children[i].classList.toggle('vazio', !ativo);
+      }
+    }
+
+    // Pontuação
+    if (hudPontos) {
+      hudPontos.textContent = String(this.pontos);
+    }
+
+    // Derrota
     if (fim) {
       fim.hidden = !this.fimDeJogo;
 
-      if (this.fimDeJogo) {fim.innerHTML = `MISSÃO FRACASSADA<small>Sinal da Falcão-1 perdido.<br><br>Pontos: ${this.pontos} ·Batidas: ${this.colisoes} ·${this.cfg.nome}<br>Pressione R ou Enter para jogar de novo · M para o menu</small>`;}
+      if (this.fimDeJogo) {
+        fim.innerHTML = `MISSÃO FRACASSADA<small>Sinal da Falcão-1 perdido.<br><br>Pontos: ${this.pontos} ·Batidas: ${this.colisoes} ·${this.cfg.nome}<br>Pressione R ou Enter para jogar de novo · M para o menu</small>`;
+      }
     }
+
+    // Vitória
     if (vit) {
       vit.hidden = !this.vitoria;
+
       if (this.vitoria) {
         vit.innerHTML = `MISSÃO CONCLUÍDA<small>Falcão-1 a bordo da Aurora.<br>Bem-vindo de volta, piloto!<br><br>Pontos: ${this.pontos} ·Vidas restantes: ${this.vidas} ·Batidas: ${this.colisoes} ·${this.cfg.nome}<br>Pressione R ou Enter para jogar de novo · M para o menu</small>`;
       }
     }
   }
+
 
   /** Indicador da bateria: bolinhas = tiros prontos; barra = quanto falta para o próximo. */
   atualizarCarga() {

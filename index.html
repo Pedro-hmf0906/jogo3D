@@ -10,7 +10,33 @@
   <main>
     <canvas id="tela" width="960" height="600"></canvas>
     <p id="ajuda">WASD ou setas = mover &nbsp;·&nbsp; ESPAÇO = atirar &nbsp;·&nbsp; ESC = pausar</p>
-    <p id="hud"></p>
+    
+    <div id="hud">
+        <div id="hudIconeNave">
+            <img
+                src="assets/ui/falcao.png"
+                alt="Falcão-1"
+                class="icone-falcao"
+            >
+        </div>
+
+        <div id="hudInfo">
+
+            <div id="hudCoracoes"></div>
+
+            <div id="hudPontuacao">
+                <img
+                    src="assets/ui/asteroide.png"
+                    alt="Pontos"
+                    class="icone-pontos"
+                >
+
+                <span id="hudPontos">0000</span>
+            </div>
+
+        </div>
+    </div>
+
     <p id="musica"></p>
     <div id="carga" class="pronta"><span id="cargaTxt"></span><div id="cargaBarra"><div id="cargaCheia"></div></div></div>
     <div id="progresso"><span id="pct">Rumo à Aurora: 0%</span><div id="barra"><div id="barraCheia"></div></div></div>
