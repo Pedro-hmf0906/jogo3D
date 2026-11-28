@@ -510,15 +510,29 @@ export class Jogo {
     if (caixa) caixa.className = prontas >= 1 ? 'pronta' : 'recarregando';
   }
 
-  /** Barra de progresso até a linha de chegada (só mexe na página quando a porcentagem muda). */
   atualizarProgresso() {
-    const pct = Math.floor(this.progresso * 100);
-    if (pct === this.pctMostrado) return;
-    this.pctMostrado = pct;
-    const texto = document.getElementById('pct');
     const barra = document.getElementById('barraCheia');
-    if (texto) {texto.textContent = pct >= 100? 'POUSANDO NA AURORA': `Rumo à Aurora: ${pct}%`;}
-    if (barra) barra.style.width = `${pct}%`;
+    const texto = document.getElementById('pct');
+    const nave = document.getElementById('naveProgresso');
+
+    const pct = Math.max(
+      0,
+      Math.min(100, Math.round(this.progresso * 100))
+    );
+
+    if (barra) {
+      barra.style.width = `${pct}%`;
+    }
+
+    if (texto) {
+      texto.textContent = pct >= 100
+        ? 'POUSANDO NA AURORA'
+        : 'Rumo à Aurora';
+    }
+
+    if (nave) {
+      nave.style.left = `${pct}%`;
+    }
   }
 
   // ---------- DESENHO ----------
