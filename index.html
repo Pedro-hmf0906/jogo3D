@@ -8,9 +8,7 @@
 </head>
 <body>
   <main>
-    <canvas id="tela" width="960" height="600"></canvas>
-    <p id="ajuda">WASD ou setas = mover &nbsp;·&nbsp; ESPAÇO = atirar &nbsp;·&nbsp; ESC = pausar</p>
-    
+    <canvas id="tela" width="960" height="600"></canvas>    
     <div id="hud">
         <div id="hudIconeNave">
             <img
@@ -37,7 +35,42 @@
         </div>
     </div>
 
-    <p id="musica"></p>
+    <div id="musica" title="Pressione N para alternar a música">
+      <!-- Alto-falante com ondas sonoras -->
+      <svg id="iconeMusicaLigada"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
+        <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M19 5a10 10 0 0 1 0 14"/>
+      </svg>
+
+      <!-- Alto-falante com X -->
+      <svg id="iconeMusicaDesligada"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden>
+
+        <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+        <path d="m16 9 6 6"/>
+        <path d="m22 9-6 6"/>
+      </svg>
+
+      <span>Música</span>
+    </div>
     <div id="carga" class="pronta"><span id="cargaTxt"></span><div id="cargaBarra"><div id="cargaCheia"></div></div></div>
     <div id="progresso">
       <span id="pct">Rumo à Aurora</span>
@@ -52,17 +85,43 @@
         >
       </div>
     </div>
-    <p id="pausa" hidden>PAUSADO<small>ESC continua · M volta ao menu</small></p>
+
+    <div id="pausa" hidden>
+      <section
+        class="pausa-conteudo"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloPausa"
+      >
+        <h2 id="tituloPausa">PAUSADO</h2>
+
+        <div id="opcoesPausa">
+          <button id="btnContinuar" type="button" class="btn-pausa">
+            Continuar
+          </button>
+
+          <button id="btnMenuPausa" type="button" class="btn-pausa">
+            Voltar ao menu
+          </button>
+
+          <button id="btnInstrucoesPausa" type="button" class="btn-pausa">
+            Instruções
+          </button>
+        </div>
+      </section>
+    </div>
+
     <p id="fim" hidden>MISSÃO FRACASSADA<small>Sinal da Falcão-1 perdido.<br>Pressione R ou Enter para jogar de novo · M para o menu</small></p>
     <p id="vitoria" hidden></p>
     <div id="menu">
       <h1>OPERAÇÃO AURORA</h1>
       <p class="subtitulo">O Retorno — atravesse o cinturão de asteroides</p>
       <ul id="opcoes">
-        <li data-acao="iniciar">Iniciar</li>
-        <li data-acao="dificuldade">Dificuldade: <b id="difNome">Normal</b></li>
-        <li data-acao="historia">História</li>
-      </ul>
+      <li data-acao="iniciar">Iniciar</li>
+      <li data-acao="dificuldade">Dificuldade: <b id="difNome">Normal</b></li>
+      <li data-acao="historia">História</li>
+      <li data-acao="instrucoes">Instruções</li>
+    </ul>
       <p id="difInfo"></p>
       <p class="dica">↑ ↓ escolhem &nbsp;·&nbsp; ← → mudam a dificuldade &nbsp;·&nbsp; Enter confirma</p>
       <p class="dica">No jogo: WASD ou setas movem &nbsp;·&nbsp; ESPAÇO atira &nbsp;·&nbsp; ESC pausa</p>
@@ -77,6 +136,64 @@
       <p>Não há uma segunda rota. Apenas você, sua nave e o espaço desconhecido.</p>
       <p class="dica">Enter ou Esc para voltar</p>
       <button id="voltarHistoria" type="button">Voltar</button>
+    </div>
+    <div id="instrucoes" hidden>
+      <section
+        class="instrucoes-conteudo"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloInstrucoes"
+      >
+        <h2 id="tituloInstrucoes">INSTRUÇÕES</h2>
+
+        <p class="instrucoes-subtitulo">
+          COMANDOS DA FALCÃO-1
+        </p>
+
+        <div class="teclado-container">
+          <svg
+            id="tecladoInstrucoes"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1000 460"
+            role="img"
+            aria-label="Diagrama das teclas de controle do jogo"
+          ></svg>
+        </div>
+
+        <div class="instrucoes-complementares">
+          <p>
+            <strong>Durante a partida:</strong>
+            WASD ou setas para mover,
+            Espaço para disparar,
+            Esc para pausar e N para alternar a música.
+          </p>
+
+          <p>
+            <strong>Nos menus:</strong>
+            ↑ ↓ ou W S para navegar,
+            ← → ou A D para mudar a dificuldade
+            no menu principal e Enter para confirmar.
+            O mouse também pode ser utilizado.
+          </p>
+
+          <p>
+            <strong>Atalhos:</strong>
+            1, 2 e 3 para selecionar a dificuldade no menu;
+            M para retornar ao menu na pausa ou no fim;
+            R ou Enter para reiniciar após o fim da missão.
+            Esc ou Enter para sair das instruções.
+            Backspace também fecha a história.
+          </p>
+        </div>
+
+        <button
+          id="btnVoltarInstrucoes"
+          class="btn-pausa"
+          type="button"
+        >
+          Voltar
+        </button>
+      </section>
     </div>
     <pre id="erro" hidden></pre>
   </main>

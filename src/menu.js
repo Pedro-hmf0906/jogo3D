@@ -14,6 +14,8 @@ export class Menu {
     this.tela = 'menu';      // 'menu' ou 'historia'
     this.caixaMenu = document.getElementById('menu');
     this.caixaHistoria = document.getElementById('historia');
+    this.caixaInstrucoes = document.getElementById('instrucoes');
+    this.btnVoltarInstrucoes = document.getElementById('btnVoltarInstrucoes');
     this.itens = [...document.querySelectorAll('#opcoes li')];
     this.nomeDif = document.getElementById('difNome');
     this.infoDif = document.getElementById('difInfo');
@@ -24,6 +26,14 @@ export class Menu {
     });
     const voltar = document.getElementById('voltarHistoria');
     if (voltar) voltar.addEventListener('click', () => this.mostrar('menu'));
+    this.btnVoltarInstrucoes.addEventListener('click', () => {
+      if (
+        this.jogo.modo === 'menu' &&
+        this.tela === 'instrucoes'
+      ) {
+        this.mostrar('menu');
+      }
+    });
 
     window.addEventListener('keydown', (e) => this.tecla(e));
     this.desenhar();
@@ -37,37 +47,102 @@ export class Menu {
   }
 
   mostrar(tela) {
+    // Retira o foco do botão ao sair das instruções.
+    if (this.tela === 'instrucoes' && tela !== 'instrucoes') {
+      this.btnVoltarInstrucoes.blur();
+    }
+
     this.tela = tela;
     this.desenhar();
+
+    if (tela === 'instrucoes') {
+      this.btnVoltarInstrucoes.focus();
+    }
   }
 
   get acaoAtual() {
     return this.itens[this.sel].dataset.acao;
   }
 
+  
   tecla(e) {
-    if (this.jogo.modo !== 'menu') return;        // fora do menu, estas teclas são do jogo
+    // Fora do menu, as teclas são tratadas pelo jogo.
+    if (this.jogo.modo !== 'menu') return;
 
-    if (this.tela === 'historia') {
-      if (['Enter', 'Escape', 'Backspace'].includes(e.code)) { e.preventDefault(); this.mostrar('menu'); }
+    // Evita confirmar repetidamente ao segurar Enter.
+    if (e.code === 'Enter' && e.repeat) {
+      e.preventDefault();
+      return;
+    }
+
+    // Telas secundárias do menu.
+    if (
+      this.tela === 'historia' ||
+      this.tela === 'instrucoes'
+    ) {
+      const voltar =
+        e.code === 'Enter' ||
+        e.code === 'Escape' ||
+        (this.tela === 'historia' && e.code === 'Backspace');
+
+      if (voltar) {
+        e.preventDefault();
+
+        if (!e.repeat) {
+          this.mostrar('menu');
+        }
+      }
+
       return;
     }
 
     const n = this.itens.length;
+
     switch (e.code) {
-      case 'ArrowUp': case 'KeyW': this.sel = (this.sel + n - 1) % n; break;
-      case 'ArrowDown': case 'KeyS': this.sel = (this.sel + 1) % n; break;
-      case 'ArrowLeft': case 'KeyA': this.mudarDificuldade(-1); break;
-      case 'ArrowRight': case 'KeyD': this.mudarDificuldade(+1); break;
-      case 'Digit1': this.jogo.definirDificuldade('facil'); break;
-      case 'Digit2': this.jogo.definirDificuldade('normal'); break;
-      case 'Digit3': this.jogo.definirDificuldade('dificil'); break;
-      case 'Enter': this.ativar(); break;
-      default: return;
+      case 'ArrowUp':
+      case 'KeyW':
+        this.sel = (this.sel + n - 1) % n;
+        break;
+
+      case 'ArrowDown':
+      case 'KeyS':
+        this.sel = (this.sel + 1) % n;
+        break;
+
+      case 'ArrowLeft':
+      case 'KeyA':
+        this.mudarDificuldade(-1);
+        break;
+
+      case 'ArrowRight':
+      case 'KeyD':
+        this.mudarDificuldade(+1);
+        break;
+
+      case 'Digit1':
+        this.jogo.definirDificuldade('facil');
+        break;
+
+      case 'Digit2':
+        this.jogo.definirDificuldade('normal');
+        break;
+
+      case 'Digit3':
+        this.jogo.definirDificuldade('dificil');
+        break;
+
+      case 'Enter':
+        this.ativar();
+        break;
+
+      default:
+        return;
     }
+
     e.preventDefault();
     this.desenhar();
   }
+
 
   mudarDificuldade(passo) {
     const i = ORDEM_DIFICULDADES.indexOf(this.jogo.dificuldade);
@@ -75,22 +150,41 @@ export class Menu {
     this.jogo.definirDificuldade(ORDEM_DIFICULDADES[(i + passo + n) % n]);
   }
 
+  
   /** Executa o item selecionado. */
   ativar() {
     switch (this.acaoAtual) {
-      case 'iniciar': this.jogo.iniciar(this.jogo.dificuldade); break;
-      case 'dificuldade': this.mudarDificuldade(+1); break;
-      case 'historia': this.tela = 'historia'; break;
-      default: break;
+      case 'iniciar':
+        this.jogo.iniciar(this.jogo.dificuldade);
+        break;
+
+      case 'dificuldade':
+        this.mudarDificuldade(+1);
+        break;
+
+      case 'historia':
+        this.tela = 'historia';
+        break;
+
+      case 'instrucoes':
+        this.mostrar('instrucoes');
+        return;
+
+      default:
+        break;
     }
+
     this.desenhar();
   }
+
 
   /** Atualiza a página: qual tela aparece, item destacado e texto da dificuldade. */
   desenhar() {
     const noMenu = this.jogo.modo === 'menu';
     this.caixaMenu.hidden = !(noMenu && this.tela === 'menu');
     this.caixaHistoria.hidden = !(noMenu && this.tela === 'historia');
+    this.caixaInstrucoes.hidden =
+      !(noMenu && this.tela === 'instrucoes');
     this.itens.forEach((li, i) => { li.className = i === this.sel ? 'sel' : ''; });
 
     const d = DIFICULDADES[this.jogo.dificuldade];

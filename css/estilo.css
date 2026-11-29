@@ -13,30 +13,57 @@ main {
   place-items: center;
 }
 
+#musica {
+  position: absolute;
+
+  top: calc((100vh - min(100vh, 62.5vw)) / 2 + 16px);
+  right: calc((100vw - min(100vw, 160vh)) / 2 + 16px);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  color: #b9f3ff;
+
+  text-shadow: 0 0 8px rgba(91, 214, 255, 0.22);
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+#musica svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+
+  filter: drop-shadow(0 0 5px rgba(91, 214, 255, 0.18));
+}
+
+/* Estado desligado */
+
+#musica[data-ligada="false"] {
+  color: #78899f;
+}
+
+/* Esconde o indicador no menu principal */
+
+body.menu #musica {
+  display: none;
+}
+
 /* mantém a proporção 960x600 e cabe em qualquer janela */
 canvas {
   display: block;
   width: min(100vw, 160vh);
   aspect-ratio: 960 / 600;
   background: #05050f;
-}
-
-#ajuda {
-  position: absolute;
-  left: 12px;
-  bottom: 8px;
-  margin: 0;
-  font-size: 14px;
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-#pausa {
-  position: absolute;
-  margin: 0;
-  font-size: 40px;
-  letter-spacing: 0.2em;
-  pointer-events: none;
 }
 
 #erro {
@@ -305,24 +332,18 @@ canvas {
   cursor: pointer;
 }
 
-/* no menu o HUD do jogo fica escondido */
-body.menu #hud, body.menu #progresso, body.menu #carga, body.menu #ajuda { display: none; }
 
-#pausa small, #fim small {
+body.menu #hud,
+body.menu #progresso,
+body.menu #carga {
+  display: none;
+}
+
+#fim small {
   display: block;
   margin-top: 10px;
   font-size: 16px;
   letter-spacing: 0.05em;
-}
-
-#musica {
-  position: absolute;
-  right: 14px;
-  bottom: 10px;
-  margin: 0;
-  font-size: 13px;
-  opacity: 0.7;
-  pointer-events: none;
 }
 
 
@@ -514,5 +535,415 @@ body.menu #hud, body.menu #progresso, body.menu #carga, body.menu #ajuda { displ
   #naveProgresso {
     width: 42px;
     height: 42px;
+  }
+}
+
+
+/* ==================================================
+   TELA DE PAUSA
+   ================================================== */
+
+#pausa {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+
+  /* Escurece e desfoca a cena do jogo */
+  background: rgba(5, 8, 18, 0.48);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
+  z-index: 10;
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+/* Conteúdo central */
+
+.pausa-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(420px, 100%);
+  max-height: 100%;
+
+  text-align: center;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+}
+
+/* Título */
+
+#tituloPausa {
+  margin: 0 0 30px;
+
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+
+  color: #e1f4ff;
+
+  text-shadow:
+    0 4px 0 #07101b,
+    0 0 20px rgba(91, 214, 255, 0.22);
+}
+
+/* Organização dos botões */
+
+#opcoesPausa {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  width: min(320px, 100%);
+}
+
+/* Estilo compartilhado dos botões */
+
+.btn-pausa {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+
+  background: linear-gradient(
+    180deg,
+    #1b3c53,
+    #102235
+  );
+
+  border: 1px solid rgba(116, 196, 255, 0.40);
+  border-radius: 7px;
+
+  color: #e1f4ff;
+
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  box-shadow:
+    0 4px 0 #081321,
+    0 6px 16px rgba(0, 0, 0, 0.30);
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+/* Destaque ao selecionar um botão */
+
+.btn-pausa.selecionado,
+.btn-pausa:focus-visible,
+#btnVoltarInstrucoes:hover {
+  background: linear-gradient(
+    180deg,
+    #285b75,
+    #163449
+  );
+
+  border-color: #7af0ff;
+
+  box-shadow:
+    0 4px 0 #0b1c2c,
+    0 0 16px rgba(91, 214, 255, 0.25);
+
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.btn-pausa:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #081321;
+}
+
+/* ==================================================
+   PAINEL DE INSTRUÇÕES
+   ================================================== */
+
+
+#btnVoltarInstrucoes {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* Adaptação para janelas menores */
+
+@media (max-width: 700px), (max-height: 600px) {
+  #pausa {
+    padding: 16px;
+  }
+
+  #tituloPausa {
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 18px;
+  }
+
+  #opcoesPausa {
+    gap: 10px;
+  }
+
+  .btn-pausa {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+
+}
+
+
+/* ==================================================
+   TELA DE INSTRUÇÕES
+   ================================================== */
+
+#instrucoes {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+
+  background: rgba(5, 8, 18, 0.78);
+
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+
+  overflow-y: auto;
+  z-index: 15;
+}
+
+.instrucoes-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(1050px, 100%);
+  min-width: 0;
+  margin: auto;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+
+/* Título da tela */
+
+#tituloInstrucoes {
+  margin: 0 0 8px;
+
+  font-size: clamp(28px, 4vw, 50px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+
+  color: #e1f4ff;
+
+  text-shadow:
+    0 4px 0 #07101b,
+    0 0 20px rgba(91, 214, 255, 0.22);
+}
+
+.instrucoes-subtitulo {
+  margin: 0 0 18px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.20em;
+
+  color: #8edfff;
+}
+
+
+/* ==================================================
+   REPRESENTAÇÃO DO TECLADO
+   ================================================== */
+
+.teclado-container {
+  width: 100%;
+  max-width: 1000px;
+
+  overflow-x: auto;
+}
+
+#tecladoInstrucoes {
+  display: block;
+
+  width: 100%;
+  min-width: 650px;
+  height: auto;
+  margin: 0 auto;
+
+  user-select: none;
+}
+
+
+/* Carcaça do teclado */
+
+.teclado-base {
+  fill: rgba(12, 22, 36, 0.95);
+  stroke: #36546b;
+  stroke-width: 1.5px;
+}
+
+
+/* Teclas não utilizadas */
+
+.tecla-svg rect {
+  fill: #111d2b;
+  stroke: #2a3d50;
+  stroke-width: 1px;
+}
+
+.tecla-svg text {
+  fill: #657d92;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* Teclas utilizadas pelo jogo */
+
+.tecla-destacada rect {
+  fill: #1b3b51;
+  stroke: #63d9ef;
+  stroke-width: 1.5px;
+
+  filter: drop-shadow(
+    0 0 4px rgba(99, 217, 239, 0.25)
+  );
+}
+
+.tecla-destacada text {
+  fill: #d6f7ff;
+  font-weight: 700;
+}
+
+
+/* Linhas que conectam as teclas às descrições */
+
+.teclado-conexao {
+  fill: none;
+  stroke: #4c7995;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  opacity: 0.8;
+}
+
+.teclado-ponto {
+  fill: #63d9ef;
+}
+
+
+/* Textos das legendas */
+
+.teclado-acao {
+  fill: #e1f4ff;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.teclado-descricao {
+  fill: #8faec3;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+}
+
+
+/* ==================================================
+   INFORMAÇÕES COMPLEMENTARES
+   ================================================== */
+
+.instrucoes-complementares {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 850px;
+
+  margin: 10px 0 20px;
+  padding: 14px 20px;
+
+  border-top: 1px solid rgba(116, 196, 255, 0.22);
+
+  text-align: center;
+}
+
+.instrucoes-complementares p {
+  margin: 6px 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #9fb8cc;
+}
+
+.instrucoes-complementares strong {
+  color: #b9f3ff;
+  font-weight: 600;
+}
+
+
+/* Botão voltar */
+
+#btnVoltarInstrucoes {
+  width: min(240px, 100%);
+  min-height: 46px;
+
+  font-size: 17px;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 700px), (max-height: 650px) {
+  #instrucoes {
+    padding: 16px;
+  }
+
+  #tituloInstrucoes {
+    font-size: clamp(26px, 4vw, 36px);
+  }
+
+  .instrucoes-subtitulo {
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+
+  #tecladoInstrucoes {
+    max-width: 800px;
+  }
+
+  .instrucoes-complementares {
+    margin: 6px 0 12px;
+    padding: 8px 12px;
+  }
+
+  .instrucoes-complementares p {
+    font-size: 12px;
+  }
+
+  #btnVoltarInstrucoes {
+    min-height: 40px;
+    font-size: 14px;
   }
 }
