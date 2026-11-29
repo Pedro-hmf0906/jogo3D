@@ -437,61 +437,79 @@ export class Jogo {
     }
   }
 
-  
   atualizarHud() {
-    const coracoes = document.getElementById('hudCoracoes');
-    const hudPontos = document.getElementById('hudPontos');
     const fim = document.getElementById('fim');
     const vit = document.getElementById('vitoria');
 
-    // Vidas
-    if (coracoes) {
-      const maxVidas = this.cfg.vidas;
+    const hudCoracoes = document.getElementById('hudCoracoes');
+    const hudPontos = document.getElementById('hudPontos');
 
-      // Cria os corações quando necessário.
-      if (coracoes.children.length !== maxVidas) {
-        coracoes.innerHTML = '';
+    // Atualiza corações
+    if (hudCoracoes) {
+      const totalVidas = this.cfg.vidas ?? this.vidasMax ?? 5;
+      let html = '';
 
-        for (let i = 0; i < maxVidas; i++) {
-          const span = document.createElement('span');
-          span.className = 'hud-coracao';
-          span.textContent = '♥';
-          coracoes.appendChild(span);
-        }
-      }
-
-      // Atualiza o estado de cada coração.
-      for (let i = 0; i < maxVidas; i++) {
+      for (let i = 0; i < totalVidas; i++) {
         const ativo = i < this.vidas;
-
-        coracoes.children[i].classList.toggle('ativo', ativo);
-        coracoes.children[i].classList.toggle('vazio', !ativo);
+        html += `<span class="hud-coracao ${ativo ? 'ativo' : 'vazio'}">♥</span>`;
       }
+
+      hudCoracoes.innerHTML = html;
     }
 
-    // Pontuação
+    // Atualiza pontuação
     if (hudPontos) {
-      hudPontos.textContent = String(this.pontos);
+      hudPontos.textContent = String(this.pontos).padStart(4, '0');
     }
 
-    // Derrota
+    // Tela de derrota
     if (fim) {
       fim.hidden = !this.fimDeJogo;
 
       if (this.fimDeJogo) {
-        fim.innerHTML = `MISSÃO FRACASSADA<small>Sinal da Falcão-1 perdido.<br><br>Pontos: ${this.pontos} ·Batidas: ${this.colisoes} ·${this.cfg.nome}<br>Pressione R ou Enter para jogar de novo · M para o menu</small>`;
+        fim.innerHTML = `
+          <span class="resultado-titulo">MISSÃO FRACASSADA</span>
+
+          <span class="resultado-subtitulo">
+            Sinal da Falcão-1 perdido.
+          </span>
+
+          <span class="resultado-score-label">PONTOS</span>
+          <strong class="resultado-score-valor">${this.pontos}</strong>
+
+          <small class="resultado-acao">
+            Pressione R ou Enter para jogar de novo<br>
+            M para voltar ao menu
+          </small>
+        `;
       }
     }
 
-    // Vitória
+    // Tela de vitória
     if (vit) {
       vit.hidden = !this.vitoria;
 
       if (this.vitoria) {
-        vit.innerHTML = `MISSÃO CONCLUÍDA<small>Falcão-1 a bordo da Aurora.<br>Bem-vindo de volta, piloto!<br><br>Pontos: ${this.pontos} ·Vidas restantes: ${this.vidas} ·Batidas: ${this.colisoes} ·${this.cfg.nome}<br>Pressione R ou Enter para jogar de novo · M para o menu</small>`;
+        vit.innerHTML = `
+          <span class="resultado-titulo">MISSÃO CONCLUÍDA</span>
+
+          <span class="resultado-subtitulo">
+            Falcão-1 a bordo da Aurora.<br>
+            Bem-vindo de volta, piloto.
+          </span>
+
+          <span class="resultado-score-label">PONTOS</span>
+          <strong class="resultado-score-valor">${this.pontos}</strong>
+
+          <small class="resultado-acao">
+            Pressione R ou Enter para jogar de novo<br>
+            M para voltar ao menu
+          </small>
+        `;
       }
     }
   }
+  
 
 
   /** Indicador da bateria: bolinhas = tiros prontos; barra = quanto falta para o próximo. */

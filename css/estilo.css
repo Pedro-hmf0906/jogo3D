@@ -52,12 +52,6 @@ main {
   color: #78899f;
 }
 
-/* Esconde o indicador no menu principal */
-
-body.menu #musica {
-  display: none;
-}
-
 /* mantém a proporção 960x600 e cabe em qualquer janela */
 canvas {
   display: block;
@@ -87,23 +81,6 @@ canvas {
   letter-spacing: 0.06em;
   color: #ff8a8a;
   pointer-events: none;
-}
-
-#fim {
-  position: absolute;
-  margin: 0;
-  font-size: 56px;
-  letter-spacing: 0.15em;
-  color: #ff5470;
-  text-align: center;
-  pointer-events: none;
-}
-#fim small {
-  display: block;
-  margin-top: 12px;
-  font-size: 18px;
-  letter-spacing: 0.05em;
-  color: #cfd6ff;
 }
 
 #progresso {
@@ -198,21 +175,144 @@ canvas {
   z-index: 1;
 }
 
+/* ==================================================
+   TELAS DE RESULTADO — DERROTA E VITÓRIA
+   ================================================== */
+
+#fim,
 #vitoria {
   position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
   margin: 0;
-  font-size: 56px;
-  letter-spacing: 0.15em;
-  color: #4dffa0;
+
   text-align: center;
   pointer-events: none;
+  z-index: 14;
+
+  background:
+    radial-gradient(circle at center, rgba(8, 12, 24, 0.45), rgba(2, 4, 10, 0.86)),
+    rgba(0, 0, 0, 0.45);
+
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
-#vitoria small {
+
+#fim {
+  color: #ffd6de;
+}
+
+#vitoria {
+  color: #d8fff0;
+}
+
+#fim .resultado-titulo,
+#vitoria .resultado-titulo {
   display: block;
-  margin-top: 12px;
-  font-size: 18px;
-  letter-spacing: 0.05em;
-  color: #cfd6ff;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: clamp(34px, 5vw, 76px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+#fim .resultado-subtitulo,
+#vitoria .resultado-subtitulo {
+  display: block;
+
+  margin-top: 14px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(13px, 1.5vw, 18px);
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+
+  color: #b8c7d8;
+}
+
+#fim .resultado-score-label,
+#vitoria .resultado-score-label {
+  display: block;
+
+  margin-top: 42px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+#fim .resultado-score-valor,
+#vitoria .resultado-score-valor {
+  display: block;
+
+  margin-top: 10px;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: clamp(40px, 6vw, 96px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+
+  color: #f2f7ff;
+
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(91, 214, 255, 0.12);
+}
+
+#fim .resultado-acao,
+#vitoria .resultado-acao {
+  display: block;
+
+  margin-top: 34px;
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(12px, 1.4vw, 16px);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+
+  color: #9fb8cc;
+}
+
+/* cor de destaque específica */
+#fim .resultado-titulo {
+  color: #ffdfe5;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(255, 84, 112, 0.18);
+}
+
+#vitoria .resultado-titulo {
+  color: #dffff0;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(77, 255, 160, 0.18);
+}
+
+@media (max-width: 700px) {
+  #fim .resultado-score-label,
+  #vitoria .resultado-score-label {
+    margin-top: 28px;
+  }
+
+  #fim .resultado-acao,
+  #vitoria .resultado-acao {
+    margin-top: 24px;
+  }
 }
 
 /* bateria de tiros: bolinhas = tiros prontos; barra = progresso do próximo */
@@ -296,13 +396,8 @@ canvas {
   box-shadow: 0 0 18px rgba(74, 107, 255, 0.5);
 }
 #opcoes li.sel::before { content: "▶ "; color: #4dffa0; }
-#difInfo {
-  max-width: 560px;
-  min-height: 3.4em;
-  margin: 14px 0 6px;
-  font-size: 15px;
-  color: #ffd479;
-}
+
+
 .dica {
   margin: 4px 0;
   font-size: 14px;
@@ -337,13 +432,6 @@ body.menu #hud,
 body.menu #progresso,
 body.menu #carga {
   display: none;
-}
-
-#fim small {
-  display: block;
-  margin-top: 10px;
-  font-size: 16px;
-  letter-spacing: 0.05em;
 }
 
 
@@ -946,4 +1034,391 @@ body.menu #carga {
     min-height: 40px;
     font-size: 14px;
   }
+}
+
+
+
+/* ==================================================
+   ACABAMENTO VISUAL DAS TELAS DE RESULTADO
+   ================================================== */
+
+#fim {
+  --cor-resultado: #ff5470;
+  --brilho-resultado: rgba(255, 84, 112, 0.18);
+}
+
+#vitoria {
+  --cor-resultado: #4dffa0;
+  --brilho-resultado: rgba(77, 255, 160, 0.18);
+}
+
+
+/* Fundo escuro com brilho discreto no centro */
+
+#fim,
+#vitoria {
+  box-sizing: border-box;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(12, 20, 34, 0.82),
+    rgba(3, 5, 12, 0.96)
+  );
+
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+
+/* Moldura externa */
+
+#fim::before,
+#vitoria::before {
+  content: "";
+
+  position: absolute;
+  inset: 28px;
+
+  border: 1px solid var(--cor-resultado);
+  border-radius: 6px;
+
+  opacity: 0.22;
+
+  box-shadow:
+    0 0 18px var(--brilho-resultado),
+    inset 0 0 18px var(--brilho-resultado);
+
+  pointer-events: none;
+}
+
+
+/* Linha decorativa abaixo do título */
+
+.resultado-titulo::after {
+  content: "";
+
+  display: block;
+
+  width: 140px;
+  height: 2px;
+
+  margin: 20px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cor-resultado),
+    transparent
+  );
+
+  box-shadow: 0 0 10px var(--brilho-resultado);
+}
+
+
+/* Brilho da pontuação */
+
+#fim .resultado-score-valor,
+#vitoria .resultado-score-valor {
+  font-variant-numeric: tabular-nums;
+
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 25px var(--brilho-resultado);
+}
+
+
+/* Instruções de navegação */
+
+#fim .resultado-acao,
+#vitoria .resultado-acao {
+  margin-top: 40px;
+  color: #b8c7d8;
+}
+
+
+/* ==================================================
+   ANIMAÇÃO DE ENTRADA
+   ================================================== */
+
+@keyframes entradaResultado {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#fim > *,
+#vitoria > * {
+  animation: entradaResultado 0.6s ease-out both;
+}
+
+.resultado-subtitulo {
+  animation-delay: 0.10s !important;
+}
+
+.resultado-score-label {
+  animation-delay: 0.20s !important;
+}
+
+.resultado-score-valor {
+  animation-delay: 0.30s !important;
+}
+
+.resultado-acao {
+  animation-delay: 0.40s !important;
+}
+
+
+/* Janelas menores */
+
+@media (max-width: 700px), (max-height: 600px) {
+  #fim::before,
+  #vitoria::before {
+    inset: 12px;
+  }
+
+  .resultado-titulo::after {
+    width: 100px;
+    margin-top: 12px;
+  }
+
+  #fim .resultado-acao,
+  #vitoria .resultado-acao {
+    margin-top: 24px;
+  }
+}
+
+
+/* Acessibilidade: respeita a preferência do usuário */
+
+@media (prefers-reduced-motion: reduce) {
+  #fim > *,
+  #vitoria > * {
+    animation: none;
+  }
+}
+
+
+/* ==================================================
+   SELEÇÃO DE DIFICULDADE
+   ================================================== */
+
+#opcoes li[data-acao="dificuldade"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 8px 14px;
+}
+
+/* Retira o triângulo padrão somente da dificuldade */
+
+#opcoes li[data-acao="dificuldade"].sel::before {
+  content: none;
+}
+
+
+/* Setas laterais */
+
+.seta-dificuldade {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 32px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+
+  color: #b9f3ff;
+
+  cursor: pointer;
+  visibility: hidden;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+#opcoes li.sel .seta-dificuldade {
+  visibility: visible;
+}
+
+.seta-dificuldade svg {
+  width: 24px;
+  height: 24px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seta-dificuldade:hover {
+  background: rgba(91, 214, 255, 0.15);
+  color: #ffffff;
+  transform: scale(1.12);
+}
+
+.seta-dificuldade:active {
+  transform: scale(0.95);
+}
+
+
+/* Cores dos níveis de dificuldade */
+
+#difNome[data-nivel="facil"] {
+  color: #4dffa0;
+}
+
+#difNome[data-nivel="normal"] {
+  color: #63d9ef;
+}
+
+#difNome[data-nivel="dificil"] {
+  color: #ff8a8a;
+}
+
+
+/* ==================================================
+   INFORMAÇÕES DA DIFICULDADE
+   ================================================== */
+
+#difInfo {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+
+  margin: 0;
+  padding: 12px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20, 34, 56, 0.85),
+    rgba(8, 14, 28, 0.92)
+  );
+
+  border: 1px solid rgba(116, 196, 255, 0.25);
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 18px rgba(43, 122, 184, 0.12),
+    0 8px 18px rgba(0, 0, 0, 0.25);
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.15s ease;
+}
+
+/* Exibe somente quando a dificuldade está selecionada */
+
+#difInfo.visivel {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+/* Organização de cada informação */
+
+.dif-item {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 5px;
+
+  min-height: 0;
+}
+
+
+.dif-item:first-child .dif-icone {
+  stroke: #ff6f8f;
+}
+
+.dif-item:last-child .dif-icone {
+  stroke: #ffd479;
+}
+
+
+
+.dif-icone {
+  width: 18px;
+  height: 18px;
+
+  fill: none;
+  stroke: #8edfff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dif-valor {
+  color: #e1f4ff;
+
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dif-label {
+  grid-column: 1 / -1;
+
+  color: #9fb8cc;
+
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+
+/* Janelas menores */
+
+@media (max-width: 700px), (max-height: 650px) {
+  #difInfo {
+    top: calc(100% + 8px);
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .dif-icone {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dif-valor {
+    font-size: 13px;
+  }
+
+  .dif-label {
+    font-size: 10px;
+  }
+}
+
+.menu-acoes {
+  position: relative;
 }

@@ -116,15 +116,47 @@
     <div id="menu">
       <h1>OPERAÇÃO AURORA</h1>
       <p class="subtitulo">O Retorno — atravesse o cinturão de asteroides</p>
-      <ul id="opcoes">
-      <li data-acao="iniciar">Iniciar</li>
-      <li data-acao="dificuldade">Dificuldade: <b id="difNome">Normal</b></li>
-      <li data-acao="historia">História</li>
-      <li data-acao="instrucoes">Instruções</li>
-    </ul>
-      <p id="difInfo"></p>
-      <p class="dica">↑ ↓ escolhem &nbsp;·&nbsp; ← → mudam a dificuldade &nbsp;·&nbsp; Enter confirma</p>
-      <p class="dica">No jogo: WASD ou setas movem &nbsp;·&nbsp; ESPAÇO atira &nbsp;·&nbsp; ESC pausa</p>
+      
+      <div class="menu-acoes">
+        <ul id="opcoes">
+          <li data-acao="iniciar">Iniciar</li>
+          <li data-acao="dificuldade">
+            <button
+              type="button"
+              class="seta-dificuldade"
+              data-passo="-1"
+              aria-label="Dificuldade anterior"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="m15 5-7 7 7 7"/>
+              </svg>
+            </button>
+
+            <span>
+              Dificuldade: <b id="difNome">Normal</b>
+            </span>
+
+            <button
+              type="button"
+              class="seta-dificuldade"
+              data-passo="1"
+              aria-label="Próxima dificuldade"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="m9 5 7 7-7 7"/>
+              </svg>
+            </button>
+
+          </li>
+          <li data-acao="historia">História</li>
+          <li data-acao="instrucoes">Instruções</li>
+        </ul>
+        
+        <div id="difInfo" aria-hidden="true"></div>  
+      </div>
+
     </div>
     <div id="historia" hidden>
       <h2>5. Operação Aurora — O Retorno</h2>
@@ -171,8 +203,9 @@
           <p>
             <strong>Nos menus:</strong>
             ↑ ↓ ou W S para navegar,
-            ← → ou A D para mudar a dificuldade
-            no menu principal e Enter para confirmar.
+            ← → ou A D para alterar a dificuldade
+            quando essa opção estiver selecionada
+            e Enter para confirmar.
             O mouse também pode ser utilizado.
           </p>
 
