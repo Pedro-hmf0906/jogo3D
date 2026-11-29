@@ -8,7 +8,8 @@
 </head>
 <body>
   <main>
-    <canvas id="tela" width="960" height="600"></canvas>    
+    <canvas id="tela" width="960" height="600"></canvas>
+    <div id="popupPontos" aria-hidden="true"></div>   
     <div id="hud">
         <div id="hudIconeNave">
             <img
@@ -153,21 +154,44 @@
           <li data-acao="historia">História</li>
           <li data-acao="instrucoes">Instruções</li>
         </ul>
-        
         <div id="difInfo" aria-hidden="true"></div>  
       </div>
 
     </div>
     <div id="historia" hidden>
-      <h2>5. Operação Aurora — O Retorno</h2>
-      <p>Durante uma missão de exploração em um sistema planetário desconhecido, a nave-mãe Aurora foi surpreendida por uma tempestade de partículas que interrompeu suas comunicações com as pequenas naves de reconhecimento.</p>
-      <p>A Falcão-1 conseguiu atravessar a região mais instável da tempestade, mas acabou isolada do restante da frota.</p>
-      <p>Com os sistemas de navegação parcialmente comprometidos e uma reserva limitada de energia, você recebe um último sinal de localização da Aurora.</p>
-      <p>Entre sua posição e a nave-mãe existe um extenso cinturão de asteroides, formado pelos fragmentos de antigos corpos celestes.</p>
-      <p>A única possibilidade de retorno é atravessar esse caminho e alcançar o hangar da Aurora antes que o sinal desapareça.</p>
-      <p>Não há uma segunda rota. Apenas você, sua nave e o espaço desconhecido.</p>
-      <p class="dica">Enter ou Esc para voltar</p>
-      <button id="voltarHistoria" type="button">Voltar</button>
+      <section class="historia-conteudo">
+
+        <h2 id="tituloHistoria">HISTÓRIA</h2>
+
+        <p class="historia-subtitulo">
+          OPERAÇÃO AURORA — O RETORNO
+        </p>
+
+        <div class="historia-texto">
+
+          <p>Durante uma missão de exploração em um sistema planetário desconhecido, a nave-mãe Aurora foi surpreendida por uma tempestade de partículas que interrompeu suas comunicações com as pequenas naves de reconhecimento.</p>
+
+          <p>A Falcão-1 conseguiu atravessar a região mais instável da tempestade, mas acabou isolada do restante da frota.</p>
+
+          <p>Com os sistemas de navegação parcialmente comprometidos e uma reserva limitada de energia, você recebe um último sinal de localização da Aurora.</p>
+
+          <p>Entre sua posição e a nave-mãe existe um extenso cinturão de asteroides, formado pelos fragmentos de antigos corpos celestes.</p>
+
+          <p>A única possibilidade de retorno é atravessar esse caminho e alcançar o hangar da Aurora antes que o sinal desapareça.</p>
+
+          <p>Não há uma segunda rota. Apenas você, sua nave e o espaço desconhecido.</p>
+
+        </div>
+
+        <button
+          id="voltarHistoria"
+          class="btn-pausa"
+          type="button"
+        >
+          Voltar
+        </button>
+
+      </section>
     </div>
     <div id="instrucoes" hidden>
       <section

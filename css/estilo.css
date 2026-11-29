@@ -1355,15 +1355,7 @@ body.menu #carga {
 }
 
 
-.dif-item:first-child .dif-icone {
-  stroke: #ff6f8f;
-}
-
-.dif-item:last-child .dif-icone {
-  stroke: #ffd479;
-}
-
-
+/* Ícones */
 
 .dif-icone {
   width: 18px;
@@ -1375,6 +1367,17 @@ body.menu #carga {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.dif-item:first-child .dif-icone {
+  stroke: #ff6f8f;
+}
+
+.dif-item:last-child .dif-icone {
+  stroke: #ffd479;
+}
+
+
+/* Valores */
 
 .dif-valor {
   color: #e1f4ff;
@@ -1421,4 +1424,123 @@ body.menu #carga {
 
 .menu-acoes {
   position: relative;
+}
+
+
+/* ==================================================
+   PONTUAÇÃO FLUTUANTE
+   ================================================== */
+
+#popupPontos {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(100vw, 160vh);
+  aspect-ratio: 960 / 600;
+
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.popup-pontos {
+  position: absolute;
+
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+
+  color: #e1f4ff;
+
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(91, 214, 255, 0.35);
+
+  white-space: nowrap;
+  pointer-events: none;
+
+  animation: pontosFlutuantes 0.95s ease-out forwards;
+}
+
+
+@keyframes pontosFlutuantes {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translateY(5px)
+      scale(0.8);
+  }
+
+  15% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateY(-8px)
+      scale(1.1);
+  }
+
+  30% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateY(-15px)
+      scale(1);
+  }
+
+  75% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateY(-32px);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translateY(-50px);
+  }
+}
+
+
+/* Oculta os pontos flutuantes no menu */
+
+body.menu #popupPontos {
+  display: none;
+}
+
+
+/* Suspende a animação durante a pausa */
+
+main:has(#pausa:not([hidden])) .popup-pontos,
+main:has(#instrucoes:not([hidden])) .popup-pontos {
+  animation-play-state: paused;
+}
+
+
+/* Reduz o movimento quando solicitado pelo navegador */
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-pontos {
+    animation: pontosSemMovimento 0.95s ease-out forwards;
+  }
+}
+
+@keyframes pontosSemMovimento {
+  0%, 75% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
 }

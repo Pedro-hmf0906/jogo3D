@@ -72,6 +72,7 @@ export class Jogo {
   constructor(gl, { shader, malhaNave, malhasAsteroides, malhaCubo, malhaEsfera, texPlanetas, texSol }, teclado) {
     this.gl = gl;
     this.shader = shader;
+    this.popupPontosEl = document.getElementById('popupPontos');
     this.malhaNave = malhaNave;
     this.malhasAsteroides = malhasAsteroides;
     this.malhaCubo = malhaCubo;          // partículas, estrelas e linha de chegada
@@ -128,7 +129,12 @@ export class Jogo {
     this.vidas = this.cfg.vidas;
     this.colisoes = 0;
     this.pontos = 0;
-    this.tiros = [];         // projéteis no ar
+
+    // Reinicia os pontos flutuantes.
+    this.pontosPendentes = [];
+    this.popupPontosEl?.replaceChildren();
+
+    this.tiros = [];
     this.recarga = 0;        // tempo até poder atirar de novo (intervalo dentro da rajada)
     this.carga = this.cfg.cargasMax; // bateria: cada tiro gasta 1; vai enchendo com o tempo
     this.cargaMostrada = null;
@@ -319,9 +325,18 @@ export class Jogo {
         if (a.ativo === false) continue;
         const acertou = [0, 0.5, 1].some((f) => distancia([b.pos[0], b.pos[1], z0 + (b.pos[2] - z0) * f], a.pos) < a.raio + 0.35);
         if (!acertou) continue;
-        this.pontos += PONTOS_ASTEROIDE * this.cfg.mult;      // a dificuldade multiplica os pontos
+        const ganho = PONTOS_ASTEROIDE * this.cfg.mult;
+
+        this.pontos += ganho;
+
+        // Guarda a pontuação e a posição do asteroide atingido.
+        this.pontosPendentes.push({
+          valor: ganho,
+          pos: [...a.pos],
+        });
+
         this.tremor = Math.max(this.tremor, 0.15);
-        this.explodir(a.pos, 16, [1.0, 0.75, 0.3]);       // asteroide destruído
+        this.explodir(a.pos, 16, [1.0, 0.75, 0.3]);
         this.reciclar(a);
         b.morto = true;
         this.atualizarHud();
@@ -553,6 +568,122 @@ export class Jogo {
     }
   }
 
+
+  // ---------- PONTUAÇÃO FLUTUANTE ----------
+
+  /**
+   * Converte uma posição 3D em uma posição percentual
+   * dentro da área de desenho do canvas.
+   */
+  projetarMundoParaTela(pos, viewProj) {
+    const [x, y, z] = pos;
+
+    // Multiplicação da matriz pelo vetor [x, y, z, 1].
+    const cx =
+      viewProj[0] * x +
+      viewProj[1] * y +
+      viewProj[2] * z +
+      viewProj[3];
+
+    const cy =
+      viewProj[4] * x +
+      viewProj[5] * y +
+      viewProj[6] * z +
+      viewProj[7];
+
+    const cz =
+      viewProj[8] * x +
+      viewProj[9] * y +
+      viewProj[10] * z +
+      viewProj[11];
+
+    const cw =
+      viewProj[12] * x +
+      viewProj[13] * y +
+      viewProj[14] * z +
+      viewProj[15];
+
+    // Ignora posições atrás da câmera.
+    if (cw <= 0) return null;
+
+    // Divisão perspectiva.
+    const ndcX = cx / cw;
+    const ndcY = cy / cw;
+    const ndcZ = cz / cw;
+
+    // Ignora posições fora da área visível.
+    if (
+      Math.abs(ndcX) > 1 ||
+      Math.abs(ndcY) > 1 ||
+      Math.abs(ndcZ) > 1
+    ) {
+      return null;
+    }
+
+    // Converte para porcentagens da área do canvas.
+    return {
+      x: (ndcX + 1) * 50,
+      y: (1 - ndcY) * 50,
+    };
+  }
+
+
+  /**
+   * Exibe os pontos registrados durante a atualização.
+   */
+  mostrarPontosFlutuantes(view, proj) {
+    // Não exibe pontos no menu ou no fim da missão.
+    if (this.modo !== 'jogando' || this.terminou) {
+      this.pontosPendentes.length = 0;
+
+      if (this.popupPontosEl?.childElementCount) {
+        this.popupPontosEl.replaceChildren();
+      }
+
+      return;
+    }
+
+    if (
+      !this.popupPontosEl ||
+      this.pontosPendentes.length === 0
+    ) {
+      return;
+    }
+
+    // Combina as matrizes da projeção e da câmera.
+    const viewProj = multiplicar(proj, view);
+
+    for (const ponto of this.pontosPendentes) {
+      const tela = this.projetarMundoParaTela(
+        ponto.pos,
+        viewProj
+      );
+
+      if (!tela) continue;
+
+      const elemento = document.createElement('span');
+
+      elemento.className = 'popup-pontos';
+      elemento.textContent = `+${ponto.valor}`;
+
+      elemento.style.left = `${tela.x}%`;
+      elemento.style.top = `${tela.y}%`;
+
+      // Remove o elemento quando a animação terminar.
+      elemento.addEventListener(
+        'animationend',
+        () => elemento.remove(),
+        { once: true }
+      );
+
+      this.popupPontosEl.appendChild(elemento);
+    }
+
+    // Os pontos já foram exibidos.
+    this.pontosPendentes.length = 0;
+  }
+
+
   // ---------- DESENHO ----------
 
   desenhar(largura, altura) {
@@ -579,10 +710,23 @@ export class Jogo {
       pz,
     ];
 
+    const view = this.camera.matrizView(alvoCamera);
+
+    const proj = perspectiva(
+      60.0,
+      largura / altura,
+      0.1,
+      DISTANCIA_VISAO
+    );
+
     shader.usar();
-    shader.setMat4('uView', this.camera.matrizView(alvoCamera));
-    shader.setMat4('uProj', perspectiva(60.0, largura / altura, 0.1, DISTANCIA_VISAO));
+
+    shader.setMat4('uView', view);
+    shader.setMat4('uProj', proj);
     shader.setVec3('uCamPos', this.camera.olho);
+
+    // Exibe os pontos na posição correspondente da tela.
+    this.mostrarPontosFlutuantes(view, proj);
     shader.setVec3('uFundo', fundo.slice(0, 3));
     shader.setFloat('uNeblinaIni', NEBLINA_INICIO);
     shader.setFloat('uNeblinaFim', NEBLINA_FIM);
