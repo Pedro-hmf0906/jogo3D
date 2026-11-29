@@ -35,7 +35,7 @@ main {
   text-shadow: 0 0 8px rgba(91, 214, 255, 0.22);
 
   pointer-events: none;
-  z-index: 3;
+  z-index: 16;
 }
 
 #musica svg {
@@ -350,83 +350,6 @@ canvas {
   color: #ffb347;
 }
 
-/* ---------- menu e história ---------- */
-#menu, #historia {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: linear-gradient(rgba(5, 5, 15, 0.1), rgba(5, 5, 15, 0.6));
-}
-#menu[hidden], #historia[hidden] { display: none; }
-
-#menu h1 {
-  margin: 0;
-  font-size: clamp(32px, 6vw, 72px);
-  letter-spacing: 0.18em;
-  color: #e8ecff;
-  text-shadow: 0 0 24px #4a6bff;
-}
-.subtitulo {
-  margin: 6px 0 28px;
-  letter-spacing: 0.2em;
-  color: #9fb0ff;
-}
-#opcoes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-#opcoes li {
-  margin: 6px 0;
-  padding: 8px 34px;
-  font-size: 26px;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  color: #cfd6ff;
-  border-radius: 8px;
-}
-#opcoes li b { color: #ffd479; }
-#opcoes li.sel {
-  color: #fff;
-  background: rgba(74, 107, 255, 0.28);
-  box-shadow: 0 0 18px rgba(74, 107, 255, 0.5);
-}
-#opcoes li.sel::before { content: "▶ "; color: #4dffa0; }
-
-
-.dica {
-  margin: 4px 0;
-  font-size: 14px;
-  opacity: 0.75;
-}
-
-#historia h2 {
-  margin: 0 0 14px;
-  letter-spacing: 0.2em;
-  color: #e8ecff;
-}
-#historia p {
-  max-width: 620px;
-  margin: 8px 24px;
-  line-height: 1.55;
-  font-size: 17px;
-  color: #cfd6ff;
-}
-#historia button {
-  margin-top: 14px;
-  padding: 8px 26px;
-  font-size: 16px;
-  color: #fff;
-  background: rgba(74, 107, 255, 0.35);
-  border: 1px solid #5f6fc4;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
 
 body.menu #hud,
 body.menu #progresso,
@@ -627,231 +550,6 @@ body.menu #carga {
 }
 
 
-/* ==================================================
-   TELA DE PAUSA
-   ================================================== */
-
-#pausa {
-  position: absolute;
-  inset: 0;
-
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  padding: 24px;
-
-  /* Escurece e desfoca a cena do jogo */
-  background: rgba(5, 8, 18, 0.48);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-
-  z-index: 10;
-  pointer-events: auto;
-  overflow-y: auto;
-}
-
-/* Conteúdo central */
-
-.pausa-conteudo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: min(420px, 100%);
-  max-height: 100%;
-
-  text-align: center;
-  font-family: "Bahnschrift", "Segoe UI", sans-serif;
-}
-
-/* Título */
-
-#tituloPausa {
-  margin: 0 0 30px;
-
-  font-size: clamp(34px, 5vw, 68px);
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  line-height: 1.1;
-
-  color: #e1f4ff;
-
-  text-shadow:
-    0 4px 0 #07101b,
-    0 0 20px rgba(91, 214, 255, 0.22);
-}
-
-/* Organização dos botões */
-
-#opcoesPausa {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-
-  width: min(320px, 100%);
-}
-
-/* Estilo compartilhado dos botões */
-
-.btn-pausa {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 52px;
-  padding: 12px 18px;
-
-  background: linear-gradient(
-    180deg,
-    #1b3c53,
-    #102235
-  );
-
-  border: 1px solid rgba(116, 196, 255, 0.40);
-  border-radius: 7px;
-
-  color: #e1f4ff;
-
-  font-family: inherit;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-
-  box-shadow:
-    0 4px 0 #081321,
-    0 6px 16px rgba(0, 0, 0, 0.30);
-
-  cursor: pointer;
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
-}
-
-/* Destaque ao selecionar um botão */
-
-.btn-pausa.selecionado,
-.btn-pausa:focus-visible,
-#btnVoltarInstrucoes:hover {
-  background: linear-gradient(
-    180deg,
-    #285b75,
-    #163449
-  );
-
-  border-color: #7af0ff;
-
-  box-shadow:
-    0 4px 0 #0b1c2c,
-    0 0 16px rgba(91, 214, 255, 0.25);
-
-  outline: none;
-  transform: translateY(-2px);
-}
-
-.btn-pausa:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #081321;
-}
-
-/* ==================================================
-   PAINEL DE INSTRUÇÕES
-   ================================================== */
-
-
-#btnVoltarInstrucoes {
-  min-height: 44px;
-  font-size: 16px;
-}
-
-/* Adaptação para janelas menores */
-
-@media (max-width: 700px), (max-height: 600px) {
-  #pausa {
-    padding: 16px;
-  }
-
-  #tituloPausa {
-    font-size: clamp(28px, 5vw, 40px);
-    margin-bottom: 18px;
-  }
-
-  #opcoesPausa {
-    gap: 10px;
-  }
-
-  .btn-pausa {
-    min-height: 42px;
-    padding: 8px 12px;
-    font-size: 15px;
-  }
-
-}
-
-
-/* ==================================================
-   TELA DE INSTRUÇÕES
-   ================================================== */
-
-#instrucoes {
-  position: absolute;
-  inset: 0;
-
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  padding: 24px;
-
-  background: rgba(5, 8, 18, 0.78);
-
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-
-  overflow-y: auto;
-  z-index: 15;
-}
-
-.instrucoes-conteudo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: min(1050px, 100%);
-  min-width: 0;
-  margin: auto;
-
-  font-family: "Bahnschrift", "Segoe UI", sans-serif;
-  text-align: center;
-}
-
-
-/* Título da tela */
-
-#tituloInstrucoes {
-  margin: 0 0 8px;
-
-  font-size: clamp(28px, 4vw, 50px);
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  line-height: 1.1;
-
-  color: #e1f4ff;
-
-  text-shadow:
-    0 4px 0 #07101b,
-    0 0 20px rgba(91, 214, 255, 0.22);
-}
-
-.instrucoes-subtitulo {
-  margin: 0 0 18px;
-
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 12px;
-  letter-spacing: 0.20em;
-
-  color: #8edfff;
-}
 
 
 /* ==================================================
@@ -986,54 +684,6 @@ body.menu #carga {
 .instrucoes-complementares strong {
   color: #b9f3ff;
   font-weight: 600;
-}
-
-
-/* Botão voltar */
-
-#btnVoltarInstrucoes {
-  width: min(240px, 100%);
-  min-height: 46px;
-
-  font-size: 17px;
-}
-
-
-/* ==================================================
-   RESPONSIVIDADE
-   ================================================== */
-
-@media (max-width: 700px), (max-height: 650px) {
-  #instrucoes {
-    padding: 16px;
-  }
-
-  #tituloInstrucoes {
-    font-size: clamp(26px, 4vw, 36px);
-  }
-
-  .instrucoes-subtitulo {
-    margin-bottom: 10px;
-    font-size: 10px;
-  }
-
-  #tecladoInstrucoes {
-    max-width: 800px;
-  }
-
-  .instrucoes-complementares {
-    margin: 6px 0 12px;
-    padding: 8px 12px;
-  }
-
-  .instrucoes-complementares p {
-    font-size: 12px;
-  }
-
-  #btnVoltarInstrucoes {
-    min-height: 40px;
-    font-size: 14px;
-  }
 }
 
 
@@ -1208,20 +858,6 @@ body.menu #carga {
    SELEÇÃO DE DIFICULDADE
    ================================================== */
 
-#opcoes li[data-acao="dificuldade"] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 8px 14px;
-}
-
-/* Retira o triângulo padrão somente da dificuldade */
-
-#opcoes li[data-acao="dificuldade"].sel::before {
-  content: none;
-}
 
 
 /* Setas laterais */
@@ -1542,5 +1178,378 @@ main:has(#instrucoes:not([hidden])) .popup-pontos {
   100% {
     opacity: 0;
     transform: translate(-50%, -50%);
+  }
+}
+
+
+
+/* ==================================================
+   IDENTIDADE VISUAL — INTERFACE
+   ================================================== */
+
+:root {
+  --ui-fonte: "Bahnschrift", "Segoe UI", sans-serif;
+  --ui-fonte-tecnica: Consolas, "Courier New", monospace;
+
+  --ui-texto: #e1f4ff;
+  --ui-texto-secundario: #9fb8cc;
+  --ui-destaque: #7af0ff;
+  --ui-borda: rgba(116, 196, 255, 0.40);
+
+  --ui-botao: linear-gradient(
+    180deg, #1b3c53, #102235
+  );
+
+  --ui-botao-selecionado: linear-gradient(
+    180deg, #285b75, #163449
+  );
+
+  --ui-raio: 7px;
+}
+
+
+/* ==================================================
+   TELAS
+   ================================================== */
+
+#menu,
+#pausa,
+#historia,
+#instrucoes {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  padding: 24px;
+
+  font-family: var(--ui-fonte);
+  text-align: center;
+
+  background: rgba(5, 8, 18, 0.48);
+
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
+  overflow-y: auto;
+}
+
+
+/* O cenário permanece mais visível no menu. */
+
+#menu {
+  background: rgba(5, 8, 18, 0.30);
+
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#pausa {
+  z-index: 10;
+}
+
+#historia,
+#instrucoes {
+  justify-content: flex-start;
+  background: rgba(5, 8, 18, 0.78);
+  z-index: 15;
+}
+
+
+/* Organização do conteúdo das telas. */
+
+.pausa-conteudo,
+.historia-conteudo,
+.instrucoes-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  margin: auto;
+
+  text-align: center;
+}
+
+.pausa-conteudo {
+  width: min(420px, 100%);
+}
+
+.historia-conteudo {
+  width: min(760px, 100%);
+  flex-shrink: 0;
+}
+
+.instrucoes-conteudo {
+  width: min(1050px, 100%);
+  flex-shrink: 0;
+}
+
+
+/* ==================================================
+   TÍTULOS E SUBTÍTULOS
+   ================================================== */
+
+#menu h1,
+#tituloPausa,
+#tituloHistoria,
+#tituloInstrucoes {
+  margin: 0;
+
+  font-family: var(--ui-fonte);
+  font-size: clamp(28px, 4vw, 50px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+
+  color: var(--ui-texto);
+
+  text-shadow:
+    0 4px 0 #07101b,
+    0 0 20px rgba(91, 214, 255, 0.22);
+}
+
+/* O nome do jogo possui maior destaque. */
+
+#menu h1 {
+  font-size: clamp(32px, 6vw, 72px);
+}
+
+#tituloPausa {
+  margin-bottom: 30px;
+}
+
+.subtitulo,
+.historia-subtitulo,
+.instrucoes-subtitulo {
+  margin: 10px 0 22px;
+
+  font-family: var(--ui-fonte-tecnica);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+
+  color: #8edfff;
+}
+
+
+/* ==================================================
+   ORGANIZAÇÃO DAS OPÇÕES
+   ================================================== */
+
+.menu-acoes,
+#opcoesPausa {
+  width: min(340px, 100%);
+}
+
+#opcoes,
+#opcoesPausa {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#opcoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ==================================================
+   BOTÕES COMPARTILHADOS
+   ================================================== */
+
+#opcoes li,
+.btn-pausa {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+
+  margin: 0;
+  padding: 10px 16px;
+
+  background: var(--ui-botao);
+  border: 1px solid var(--ui-borda);
+  border-radius: var(--ui-raio);
+
+  color: var(--ui-texto);
+
+  font-family: var(--ui-fonte);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  box-shadow:
+    0 4px 0 #081321,
+    0 6px 16px rgba(0, 0, 0, 0.30);
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+
+/* Estados de seleção por teclado ou mouse. */
+
+#opcoes li.sel,
+.btn-pausa.selecionado,
+.btn-pausa:focus-visible,
+#voltarHistoria:hover,
+#btnVoltarInstrucoes:hover {
+  background: var(--ui-botao-selecionado);
+  border-color: var(--ui-destaque);
+
+  box-shadow:
+    0 4px 0 #0b1c2c,
+    0 0 16px rgba(91, 214, 255, 0.25);
+
+  outline: none;
+  transform: translateY(-2px);
+}
+
+#opcoes li:active,
+.btn-pausa:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #081321;
+}
+
+
+/* Mantém espaço para as setas da dificuldade. */
+
+#opcoes li[data-acao="dificuldade"] {
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+#opcoes li[data-acao="dificuldade"] span {
+  white-space: nowrap;
+}
+
+
+/* Botões de retorno das telas secundárias. */
+
+#voltarHistoria,
+#btnVoltarInstrucoes {
+  width: min(240px, 100%);
+  min-height: 46px;
+  font-size: 16px;
+}
+
+
+/* ==================================================
+   HISTÓRIA
+   ================================================== */
+
+.historia-texto {
+  box-sizing: border-box;
+
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 16px 8px;
+
+  border-top: 1px solid rgba(116, 196, 255, 0.22);
+  border-bottom: 1px solid rgba(116, 196, 255, 0.22);
+
+  text-align: left;
+
+  color: #cbdceb;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.historia-texto p {
+  margin: 0 0 12px;
+}
+
+.historia-texto p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 700px), (max-height: 650px) {
+  #menu,
+  #pausa,
+  #historia,
+  #instrucoes {
+    padding: 16px;
+  }
+
+  #tituloPausa,
+  #tituloHistoria,
+  #tituloInstrucoes {
+    font-size: clamp(26px, 4vw, 36px);
+  }
+
+  #tituloPausa {
+    margin-bottom: 18px;
+  }
+
+  .subtitulo,
+  .historia-subtitulo,
+  .instrucoes-subtitulo {
+    margin: 8px 0 14px;
+    font-size: 10px;
+  }
+
+  #opcoes,
+  #opcoesPausa {
+    gap: 8px;
+  }
+
+  #opcoes li,
+  .btn-pausa {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  #opcoes li[data-acao="dificuldade"] {
+    font-size: 13px;
+  }
+
+  #voltarHistoria,
+  #btnVoltarInstrucoes {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  .historia-texto {
+    padding: 12px 4px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  #tecladoInstrucoes {
+    max-width: 800px;
+  }
+
+  .instrucoes-complementares {
+    margin: 6px 0 12px;
+    padding: 8px 12px;
+  }
+
+  .instrucoes-complementares p {
+    font-size: 12px;
   }
 }
