@@ -1,0 +1,144 @@
+/* ==================================================
+   IDENTIDADE VISUAL
+   ================================================== */
+
+:root {
+  --ui-fonte: "Bahnschrift", "Segoe UI", sans-serif;
+  --ui-fonte-tecnica: Consolas, "Courier New", monospace;
+
+  --ui-texto: #e1f4ff;
+  --ui-texto-secundario: #9fb8cc;
+  --ui-destaque: #7af0ff;
+  --ui-borda: rgba(116, 196, 255, 0.40);
+
+  --ui-botao: linear-gradient(180deg, #1b3c53, #102235);
+
+  --ui-botao-selecionado: linear-gradient(
+    180deg, #285b75, #163449
+  );
+
+  --ui-raio: 7px;
+
+  /* Dimensões e margens da área de renderização. */
+  --canvas-largura: min(100vw, 160vh);
+  --canvas-altura: min(100vh, 62.5vw);
+
+  --canvas-margem-x: calc(
+    (100vw - var(--canvas-largura)) / 2
+  );
+
+  --canvas-margem-y: calc(
+    (100vh - var(--canvas-altura)) / 2
+  );
+}
+
+
+/* ==================================================
+   CONFIGURAÇÕES GERAIS
+   ================================================== */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+
+  background: #05050f;
+  color: #cfd6ff;
+
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+}
+
+
+/* ==================================================
+   ÁREA DE RENDERIZAÇÃO
+   ================================================== */
+
+/* Preserva a proporção do canvas em diferentes resoluções. */
+canvas {
+  display: block;
+
+  width: var(--canvas-largura);
+  aspect-ratio: 960 / 600;
+
+  background: #05050f;
+}
+
+
+/* ==================================================
+   INDICADOR DE MÚSICA
+   ================================================== */
+
+#musica {
+  position: absolute;
+
+  top: calc(var(--canvas-margem-y) + 16px);
+  right: calc(var(--canvas-margem-x) + 16px);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0;
+
+  font-family: var(--ui-fonte);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  color: #b9f3ff;
+
+  text-shadow:
+    0 0 8px rgba(91, 214, 255, 0.22);
+
+  pointer-events: none;
+  z-index: 16;
+}
+
+#musica svg {
+  display: block;
+
+  width: 26px;
+  height: 26px;
+
+  filter:
+    drop-shadow(0 0 5px rgba(91, 214, 255, 0.18));
+}
+
+/* Indica visualmente que a música está desligada. */
+#musica[data-ligada="false"] {
+  color: #78899f;
+}
+
+
+/* ==================================================
+   MENSAGENS DE ERRO
+   ================================================== */
+
+#erro {
+  position: absolute;
+  z-index: 30;
+
+  max-width: 80ch;
+  padding: 16px;
+
+  white-space: pre-wrap;
+
+  background: #3a0d16;
+  border: 1px solid #ff5470;
+  border-radius: 8px;
+}
+
+
+/* Garante a ocultação dos elementos com o atributo hidden. */
+[hidden] {
+  display: none !important;
+}

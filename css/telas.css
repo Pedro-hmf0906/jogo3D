@@ -1,0 +1,380 @@
+/* ==================================================
+   ESTRUTURA COMPARTILHADA DAS TELAS
+   ================================================== */
+
+#menu,
+#pausa,
+#historia,
+#instrucoes {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  padding: 24px;
+
+  font-family: var(--ui-fonte);
+  text-align: center;
+
+  background: rgba(5, 8, 18, 0.48);
+
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
+  overflow-y: auto;
+}
+
+
+/* Preserva a visibilidade do cenário no menu principal. */
+
+#menu {
+  background: rgba(5, 8, 18, 0.30);
+
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#pausa {
+  z-index: 10;
+}
+
+#historia,
+#instrucoes {
+  justify-content: flex-start;
+
+  background: rgba(5, 8, 18, 0.78);
+  z-index: 15;
+}
+
+
+/* Organização do conteúdo das telas secundárias. */
+
+.pausa-conteudo,
+.historia-conteudo,
+.instrucoes-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  margin: auto;
+
+  text-align: center;
+}
+
+.pausa-conteudo {
+  width: min(420px, 100%);
+}
+
+.historia-conteudo {
+  width: min(760px, 100%);
+  flex-shrink: 0;
+}
+
+.instrucoes-conteudo {
+  width: min(1050px, 100%);
+  flex-shrink: 0;
+}
+
+
+/* ==================================================
+   TÍTULOS E SUBTÍTULOS
+   ================================================== */
+
+#menu h1,
+#tituloPausa,
+#tituloHistoria,
+#tituloInstrucoes {
+  margin: 0;
+
+  font-family: var(--ui-fonte);
+  font-size: clamp(28px, 4vw, 50px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+
+  color: var(--ui-texto);
+
+  text-shadow:
+    0 4px 0 #07101b,
+    0 0 20px rgba(91, 214, 255, 0.22);
+}
+
+
+/* Destaca o título principal do jogo. */
+
+#menu h1 {
+  font-size: clamp(32px, 6vw, 72px);
+}
+
+#tituloPausa {
+  margin-bottom: 30px;
+}
+
+.subtitulo,
+.historia-subtitulo,
+.instrucoes-subtitulo {
+  margin: 10px 0 22px;
+
+  font-family: var(--ui-fonte-tecnica);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+
+  color: #8edfff;
+}
+
+
+/* ==================================================
+   ORGANIZAÇÃO DAS OPÇÕES
+   ================================================== */
+
+.menu-acoes,
+#opcoesPausa {
+  width: min(340px, 100%);
+}
+
+/* Posiciona o painel de dificuldade sem deslocar o menu. */
+
+.menu-acoes {
+  position: relative;
+}
+
+#opcoes,
+#opcoesPausa {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#opcoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ==================================================
+   BOTÕES COMPARTILHADOS
+   ================================================== */
+
+#opcoes li,
+.btn-pausa {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+
+  margin: 0;
+  padding: 10px 16px;
+
+  background: var(--ui-botao);
+  border: 1px solid var(--ui-borda);
+  border-radius: var(--ui-raio);
+
+  color: var(--ui-texto);
+
+  font-family: var(--ui-fonte);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  box-shadow:
+    0 4px 0 #081321,
+    0 6px 16px rgba(0, 0, 0, 0.30);
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+
+/* Estados de seleção e foco. */
+
+#opcoes li.sel,
+.btn-pausa.selecionado,
+.btn-pausa:focus-visible,
+#voltarHistoria:hover,
+#btnVoltarInstrucoes:hover {
+  background: var(--ui-botao-selecionado);
+  border-color: var(--ui-destaque);
+
+  box-shadow:
+    0 4px 0 #0b1c2c,
+    0 0 16px rgba(91, 214, 255, 0.25);
+
+  outline: none;
+  transform: translateY(-2px);
+}
+
+
+/* Estado de pressionamento. */
+
+#opcoes li:active,
+.btn-pausa:active {
+  transform: translateY(2px);
+
+  box-shadow: 0 1px 0 #081321;
+}
+
+
+/* Reserva espaço para as setas laterais da dificuldade. */
+
+#opcoes li[data-acao="dificuldade"] {
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 8px 10px;
+
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+#opcoes li[data-acao="dificuldade"] span {
+  white-space: nowrap;
+}
+
+
+/* Botões de retorno das telas secundárias. */
+
+#voltarHistoria,
+#btnVoltarInstrucoes {
+  width: min(240px, 100%);
+  min-height: 46px;
+
+  font-size: 16px;
+}
+
+
+/* ==================================================
+   HISTÓRIA
+   ================================================== */
+
+.historia-texto {
+  box-sizing: border-box;
+
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 16px 8px;
+
+  border-top: 1px solid rgba(116, 196, 255, 0.22);
+  border-bottom: 1px solid rgba(116, 196, 255, 0.22);
+
+  text-align: left;
+
+  color: #cbdceb;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.historia-texto p {
+  margin: 0 0 12px;
+}
+
+.historia-texto p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 700px), (max-height: 650px) {
+  #menu,
+  #pausa,
+  #historia,
+  #instrucoes {
+    padding: 16px;
+  }
+
+  #tituloPausa,
+  #tituloHistoria,
+  #tituloInstrucoes {
+    font-size: clamp(26px, 4vw, 36px);
+  }
+
+  #tituloPausa {
+    margin-bottom: 18px;
+  }
+
+  .subtitulo,
+  .historia-subtitulo,
+  .instrucoes-subtitulo {
+    margin: 8px 0 14px;
+
+    font-size: 10px;
+  }
+
+  #opcoes,
+  #opcoesPausa {
+    gap: 8px;
+  }
+
+  #opcoes li,
+  .btn-pausa {
+    min-height: 40px;
+    padding: 8px 10px;
+
+    font-size: 15px;
+  }
+
+  #opcoes li[data-acao="dificuldade"] {
+    font-size: 13px;
+  }
+
+  #voltarHistoria,
+  #btnVoltarInstrucoes {
+    min-height: 40px;
+
+    font-size: 14px;
+  }
+
+  .historia-texto {
+    padding: 12px 4px;
+    margin-bottom: 16px;
+
+    font-size: 14px;
+  }
+
+  #tecladoInstrucoes {
+    max-width: 800px;
+  }
+
+}
+
+
+/* Evita cortar as opções e o painel em janelas baixas. */
+
+@media (max-height: 520px) {
+  #menu {
+    justify-content: flex-start;
+  }
+
+  #menu h1 {
+    font-size: clamp(26px, 5vw, 42px);
+  }
+
+  #difInfo.visivel {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    transform: none;
+    margin-top: 8px;
+  }
+}

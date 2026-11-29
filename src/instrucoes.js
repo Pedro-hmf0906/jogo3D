@@ -1,8 +1,4 @@
-
-/**
- * Desenha o teclado da tela de instruções.
- * Utiliza SVG nativo, sem bibliotecas externas.
- */
+/** Diagrama do teclado em SVG nativo. */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -101,7 +97,7 @@ export function montarTeclado() {
   svg.append(base, linhas, teclas, legendas);
 
 
-  // ---------- CARCAÇA DO TECLADO ----------
+  // ---------- Estrutura do teclado ----------
 
   base.appendChild(elementoSvg('rect', {
     x: 114,
@@ -113,8 +109,9 @@ export function montarTeclado() {
   }));
 
 
-  // ---------- DESENHO DAS TECLAS ----------
+  // ---------- Desenho das teclas ----------
 
+  /** Desenha uma tecla e registra sua posição. */
   function desenharTecla(nome, x, y, largura) {
     const ativa = TECLAS_DESTACADAS.has(nome);
     const w = largura - 4;
@@ -142,13 +139,13 @@ export function montarTeclado() {
 
     teclas.appendChild(grupo);
 
+    // Armazena os pontos de conexão das legendas.
     posicoes.set(nome, {
       x: x + w / 2,
       superior: y,
       inferior: y + alturaTecla,
     });
   }
-
 
   // Teclas principais.
   LINHAS.forEach((linha, indice) => {
@@ -162,7 +159,6 @@ export function montarTeclado() {
     }
   });
 
-
   // Setas direcionais.
   desenharTecla('↑', 856, 284, unidade);
   desenharTecla('←', 812, 328, unidade);
@@ -170,8 +166,9 @@ export function montarTeclado() {
   desenharTecla('→', 900, 328, unidade);
 
 
-  // ---------- LINHAS E LEGENDAS ----------
+  // ---------- Linhas e legendas ----------
 
+  /** Conecta uma legenda à tecla correspondente. */
   function adicionarLegenda({
     tecla,
     x,
@@ -193,8 +190,6 @@ export function montarTeclado() {
     const intermediarioY = via ??
       (superior ? 80 : 391);
 
-
-    // Linha entre a descrição e a tecla.
     linhas.appendChild(elementoSvg('path', {
       d: `
         M ${x} ${inicioY}
@@ -205,8 +200,6 @@ export function montarTeclado() {
       class: 'teclado-conexao',
     }));
 
-
-    // Ponto na origem da linha.
     legendas.appendChild(elementoSvg('circle', {
       cx: x,
       cy: inicioY,
@@ -214,8 +207,6 @@ export function montarTeclado() {
       class: 'teclado-ponto',
     }));
 
-
-    // Nome da ação.
     legendas.appendChild(elementoSvg('text', {
       x,
       y: superior ? 24 : 421,
@@ -223,8 +214,6 @@ export function montarTeclado() {
       class: 'teclado-acao',
     }, titulo));
 
-
-    // Descrição complementar.
     legendas.appendChild(elementoSvg('text', {
       x,
       y: superior ? 43 : 441,
@@ -234,12 +223,11 @@ export function montarTeclado() {
   }
 
 
-  // ---------- COMANDOS DO JOGO ----------
+  // ---------- Comandos do jogo ----------
 
   const comandos = [
 
     // Legendas superiores.
-
     {
       tecla: 'Esc',
       x: 115,
@@ -281,7 +269,6 @@ export function montarTeclado() {
 
 
     // Legendas inferiores.
-
     {
       tecla: 'A',
       x: 125,

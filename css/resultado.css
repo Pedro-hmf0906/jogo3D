@@ -1,0 +1,278 @@
+/* ==================================================
+   ESTRUTURA COMPARTILHADA DOS RESULTADOS
+   ================================================== */
+
+#fim,
+#vitoria {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  padding: 24px;
+  margin: 0;
+
+  text-align: center;
+  pointer-events: none;
+  z-index: 14;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(12, 20, 34, 0.82),
+    rgba(3, 5, 12, 0.96)
+  );
+
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+
+/* ==================================================
+   IDENTIDADE VISUAL DOS RESULTADOS
+   ================================================== */
+
+/* Cores da tela de derrota. */
+
+#fim {
+  color: #ffd6de;
+
+  --cor-titulo: #ffdfe5;
+  --cor-resultado: #ff5470;
+  --brilho-resultado: rgba(255, 84, 112, 0.18);
+}
+
+
+/* Cores da tela de vitória. */
+
+#vitoria {
+  color: #d8fff0;
+
+  --cor-titulo: #dffff0;
+  --cor-resultado: #4dffa0;
+  --brilho-resultado: rgba(77, 255, 160, 0.18);
+}
+
+
+/* ==================================================
+   TÍTULO E SUBTÍTULO
+   ================================================== */
+
+.resultado-titulo {
+  display: block;
+
+  font-family: var(--ui-fonte);
+  font-size: clamp(34px, 5vw, 76px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  text-transform: uppercase;
+
+  color: var(--cor-titulo);
+
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 18px var(--brilho-resultado);
+}
+
+.resultado-subtitulo {
+  display: block;
+
+  margin-top: 14px;
+
+  font-family: var(--ui-fonte-tecnica);
+  font-size: clamp(13px, 1.5vw, 18px);
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+
+  color: #b8c7d8;
+}
+
+
+/* ==================================================
+   PONTUAÇÃO FINAL
+   ================================================== */
+
+.resultado-score-label {
+  display: block;
+
+  margin-top: 42px;
+
+  font-family: var(--ui-fonte-tecnica);
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.resultado-score-valor {
+  display: block;
+
+  margin-top: 10px;
+
+  font-family: var(--ui-fonte);
+  font-size: clamp(40px, 6vw, 96px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  line-height: 1;
+
+  color: #f2f7ff;
+
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 0 25px var(--brilho-resultado);
+}
+
+
+/* ==================================================
+   INSTRUÇÕES DE RETORNO E REINÍCIO
+   ================================================== */
+
+.resultado-acao {
+  display: block;
+
+  margin-top: 40px;
+
+  font-family: var(--ui-fonte-tecnica);
+  font-size: clamp(12px, 1.4vw, 16px);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+
+  color: #b8c7d8;
+}
+
+
+/* ==================================================
+   ELEMENTOS DECORATIVOS
+   ================================================== */
+
+/* Moldura externa da tela de resultado. */
+
+#fim::before,
+#vitoria::before {
+  content: "";
+
+  position: absolute;
+  inset: 28px;
+
+  border: 1px solid var(--cor-resultado);
+  border-radius: 6px;
+
+  opacity: 0.22;
+
+  box-shadow:
+    0 0 18px var(--brilho-resultado),
+    inset 0 0 18px var(--brilho-resultado);
+
+  pointer-events: none;
+}
+
+
+/* Linha decorativa abaixo do título. */
+
+.resultado-titulo::after {
+  content: "";
+
+  display: block;
+
+  width: 140px;
+  height: 2px;
+
+  margin: 20px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cor-resultado),
+    transparent
+  );
+
+  box-shadow: 0 0 10px var(--brilho-resultado);
+}
+
+
+/* ==================================================
+   ANIMAÇÃO DE ENTRADA
+   ================================================== */
+
+@keyframes entradaResultado {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#fim > *,
+#vitoria > * {
+  animation: entradaResultado 0.6s ease-out both;
+}
+
+
+/* Aplica atrasos para exibir as informações em sequência. */
+
+.resultado-subtitulo {
+  animation-delay: 0.10s !important;
+}
+
+.resultado-score-label {
+  animation-delay: 0.20s !important;
+}
+
+.resultado-score-valor {
+  animation-delay: 0.30s !important;
+}
+
+.resultado-acao {
+  animation-delay: 0.40s !important;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 700px), (max-height: 600px) {
+  #fim::before,
+  #vitoria::before {
+    inset: 12px;
+  }
+
+  .resultado-titulo::after {
+    width: 100px;
+    margin-top: 12px;
+  }
+
+  #fim .resultado-acao,
+  #vitoria .resultado-acao {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .resultado-score-label {
+    margin-top: 28px;
+  }
+}
+
+
+/* ==================================================
+   ACESSIBILIDADE
+   ================================================== */
+
+/* Desativa as animações conforme a preferência do usuário. */
+
+@media (prefers-reduced-motion: reduce) {
+  #fim > *,
+  #vitoria > * {
+    animation: none;
+  }
+}

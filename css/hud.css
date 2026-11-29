@@ -1,0 +1,547 @@
+/* ==================================================
+   HUD — NAVE E VIDAS
+   ================================================== */
+
+#hud {
+  position: absolute;
+  left: calc(var(--canvas-margem-x) + 16px);
+  top: calc(var(--canvas-margem-y) + 12px);
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin: 0;
+
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: #ff8a8a;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+/* Painel do ícone da nave. */
+
+#hudIconeNave {
+  position: relative;
+
+  width: 86px;
+  height: 72px;
+  padding: 6px;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20, 34, 56, 0.96),
+    rgba(8, 14, 28, 0.98)
+  );
+
+  border: 1px solid rgba(116, 196, 255, 0.35);
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 18px rgba(43, 122, 184, 0.18),
+    0 8px 18px rgba(0, 0, 0, 0.30);
+
+  overflow: hidden;
+}
+
+#hudIconeNave::before {
+  content: "";
+
+  position: absolute;
+  inset: 4px;
+
+  border: 1px solid rgba(145, 223, 255, 0.10);
+  border-radius: 5px;
+
+  pointer-events: none;
+}
+
+.icone-falcao {
+  width: 64px;
+  height: 64px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35))
+    drop-shadow(0 0 8px rgba(255, 180, 120, 0.10));
+}
+
+
+/* Agrupa as vidas e a pontuação. */
+
+#hudInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 0;
+}
+
+
+/* Indicadores de vida. */
+
+#hudCoracoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 0;
+}
+
+.hud-coracao {
+  font-size: 30px;
+  line-height: 1;
+
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.38),
+    0 0 8px rgba(255, 85, 135, 0.10);
+}
+
+.hud-coracao.ativo {
+  color: #ff6f8f;
+}
+
+.hud-coracao.vazio {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+
+/* ==================================================
+   PONTUAÇÃO
+   ================================================== */
+
+#hudPontuacao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icone-pontos {
+  display: block;
+
+  width: 28px;
+  height: 28px;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+
+  filter: drop-shadow(
+    0 0 5px rgba(99, 217, 239, 0.20)
+  );
+}
+
+#hudPontos {
+  color: var(--ui-texto);
+
+  font-family: var(--ui-fonte);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 0 10px rgba(99, 217, 239, 0.25);
+}
+
+
+/* ==================================================
+   PROGRESSO DA MISSÃO
+   ================================================== */
+
+#progresso {
+  position: absolute;
+
+  top: calc(var(--canvas-margem-y) + 14px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(430px, 42vw);
+  padding: 6px 10px 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+#pct {
+  font-family: var(--ui-fonte-tecnica);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  color: #b9f3ff;
+
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.55),
+    0 0 10px rgba(83, 220, 255, 0.18);
+}
+
+
+/* Estrutura da barra de progresso. */
+
+#barra {
+  position: relative;
+
+  width: 100%;
+  height: 12px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 24, 0.96),
+    rgba(18, 25, 38, 0.96)
+  );
+
+  border: 1px solid rgba(102, 201, 255, 0.35);
+  border-radius: 999px;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 4px 10px rgba(0, 0, 0, 0.24);
+
+  overflow: visible;
+}
+
+#barra::before {
+  content: "";
+
+  position: absolute;
+  inset: 2px;
+
+  border: 1px solid rgba(165, 244, 255, 0.06);
+  border-radius: 999px;
+
+  pointer-events: none;
+}
+
+
+/* Preenchimento proporcional ao progresso. */
+
+#barraCheia {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 0;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #4ce3c3 0%,
+    #5bd6ff 55%,
+    #7af0ff 100%
+  );
+
+  border-radius: 999px;
+
+  box-shadow:
+    0 0 10px rgba(91, 214, 255, 0.35),
+    0 0 18px rgba(76, 227, 195, 0.18);
+
+  transition: width 0.18s linear;
+}
+
+
+/* Ícone que acompanha o progresso da missão. */
+
+#naveProgresso {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  width: 56px;
+  height: 56px;
+
+  object-fit: contain;
+
+  transform: translate(-50%, -50%);
+
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 8px rgba(91, 214, 255, 0.22));
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+/* ==================================================
+   BATERIA E RECARGA
+   ================================================== */
+
+#carga {
+  position: absolute;
+
+  left: 50%;
+  bottom: calc(var(--canvas-margem-y) + 34px);
+
+  transform: translateX(-50%);
+
+  text-align: center;
+  pointer-events: none;
+}
+
+
+/* Indicadores das cargas disponíveis. */
+
+#cargaTxt {
+  font-size: 22px;
+  letter-spacing: 0.35em;
+
+  color: #7ff3ff;
+}
+
+
+/* Progresso da recuperação da próxima carga. */
+
+#cargaBarra {
+  width: 170px;
+  height: 8px;
+
+  margin: 4px auto 0;
+
+  background: rgba(10, 12, 30, 0.6);
+
+  border: 1px solid #5f6fc4;
+  border-radius: 5px;
+
+  overflow: hidden;
+}
+
+#cargaCheia {
+  width: 0;
+  height: 100%;
+
+  background: #ffb347;
+}
+
+
+/* Estados da bateria. */
+
+#carga.pronta #cargaCheia {
+  background: #4dffa0;
+}
+
+#carga.recarregando #cargaTxt {
+  color: #ffb347;
+}
+
+
+/* ==================================================
+   PONTUAÇÃO FLUTUANTE
+   ================================================== */
+
+/* Limita os pontos flutuantes à área do canvas. */
+
+#popupPontos {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: var(--canvas-largura);
+  aspect-ratio: 960 / 600;
+
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.popup-pontos {
+  position: absolute;
+
+  font-family: var(--ui-fonte);
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+
+  color: var(--ui-texto);
+
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(91, 214, 255, 0.35);
+
+  white-space: nowrap;
+  pointer-events: none;
+
+  animation: pontosFlutuantes 0.95s ease-out forwards;
+}
+
+
+/* Animação de entrada, subida e desaparecimento. */
+
+@keyframes pontosFlutuantes {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(5px)
+      scale(0.8);
+  }
+
+  15% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(-8px)
+      scale(1.1);
+  }
+
+  30% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(-15px)
+      scale(1);
+  }
+
+  75% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(-32px);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(-50px);
+  }
+}
+
+
+/* Suspende a animação enquanto a partida estiver pausada. */
+
+main:has(#pausa:not([hidden])) .popup-pontos,
+main:has(#instrucoes:not([hidden])) .popup-pontos {
+  animation-play-state: paused;
+}
+
+
+/* ==================================================
+   VISIBILIDADE
+   ================================================== */
+
+/* Oculta os componentes exclusivos da partida no menu. */
+
+body.menu #hud,
+body.menu #progresso,
+body.menu #carga,
+body.menu #popupPontos {
+  display: none;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 700px) {
+  #hud {
+    gap: 12px;
+  }
+
+  #hudIconeNave {
+    width: 72px;
+    height: 60px;
+    padding: 5px;
+  }
+
+  .icone-falcao {
+    width: 54px;
+    height: 54px;
+  }
+
+  #hudInfo {
+    gap: 7px;
+  }
+
+  #hudCoracoes {
+    gap: 8px;
+  }
+
+  .hud-coracao {
+    font-size: 24px;
+  }
+
+  .icone-pontos {
+    width: 22px;
+    height: 22px;
+  }
+
+  #hudPontos {
+    font-size: 24px;
+  }
+
+  #progresso {
+    width: min(320px, 68vw);
+
+    top: calc(var(--canvas-margem-y) + 12px);
+  }
+
+  #pct {
+    font-size: 13px;
+  }
+
+  #barra {
+    height: 10px;
+  }
+
+  #naveProgresso {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+
+/* ==================================================
+   ACESSIBILIDADE
+   ================================================== */
+
+/* Preserva a pontuação sem movimento quando solicitado. */
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-pontos {
+    animation-name: pontosSemMovimento;
+  }
+}
+
+@keyframes pontosSemMovimento {
+  0%, 75% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}

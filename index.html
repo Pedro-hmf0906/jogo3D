@@ -1,82 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Operação Aurora — O Retorno</title>
+
+  <link rel="icon" type="image/png" href="assets/ui/falcao.png">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
+
 <body>
   <main>
+
+    <!-- Área de renderização WebGL2 -->
     <canvas id="tela" width="960" height="600"></canvas>
-    <div id="popupPontos" aria-hidden="true"></div>   
+
+
+    <!-- Pontuação flutuante -->
+    <div id="popupPontos" aria-hidden="true"></div>
+
+
+    <!-- HUD: nave, vidas e pontuação -->
     <div id="hud">
-        <div id="hudIconeNave">
-            <img
-                src="assets/ui/falcao.png"
-                alt="Falcão-1"
-                class="icone-falcao"
-            >
+
+      <div id="hudIconeNave">
+        <img
+          src="assets/ui/falcao.png"
+          alt="Falcão-1"
+          class="icone-falcao"
+        >
+      </div>
+
+      <div id="hudInfo">
+
+        <div id="hudCoracoes"></div>
+
+        <div id="hudPontuacao">
+          <img
+            src="assets/ui/asteroide.png"
+            alt="Pontos"
+            class="icone-pontos"
+          >
+
+          <span id="hudPontos">0000</span>
         </div>
 
-        <div id="hudInfo">
+      </div>
 
-            <div id="hudCoracoes"></div>
-
-            <div id="hudPontuacao">
-                <img
-                    src="assets/ui/asteroide.png"
-                    alt="Pontos"
-                    class="icone-pontos"
-                >
-
-                <span id="hudPontos">0000</span>
-            </div>
-
-        </div>
     </div>
 
-    <div id="musica" title="Pressione N para alternar a música">
-      <!-- Alto-falante com ondas sonoras -->
-      <svg id="iconeMusicaLigada"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true">
 
+    <!-- Indicador de música -->
+    <div id="musica" title="Pressione N para alternar a música">
+
+      <svg
+        id="iconeMusicaLigada"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="M11 5 6 9H3v6h3l5 4V5z"/>
         <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
         <path d="M19 5a10 10 0 0 1 0 14"/>
       </svg>
 
-      <!-- Alto-falante com X -->
-      <svg id="iconeMusicaDesligada"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-          hidden>
-
+      <svg
+        id="iconeMusicaDesligada"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        hidden
+      >
         <path d="M11 5 6 9H3v6h3l5 4V5z"/>
         <path d="m16 9 6 6"/>
         <path d="m22 9-6 6"/>
       </svg>
 
       <span>Música</span>
+
     </div>
-    <div id="carga" class="pronta"><span id="cargaTxt"></span><div id="cargaBarra"><div id="cargaCheia"></div></div></div>
+
+
+    <!-- Bateria e recarga -->
+    <div id="carga" class="pronta">
+
+      <span id="cargaTxt"></span>
+
+      <div id="cargaBarra">
+        <div id="cargaCheia"></div>
+      </div>
+
+    </div>
+
+
+    <!-- Progresso da missão -->
     <div id="progresso">
+
       <span id="pct">Rumo à Aurora</span>
 
       <div id="barra">
+
         <div id="barraCheia"></div>
 
         <img
@@ -84,44 +119,79 @@
           src="assets/ui/falcao.png"
           alt="Progresso da missão"
         >
+
       </div>
+
     </div>
 
+
+    <!-- Tela de pausa -->
     <div id="pausa" hidden>
+
       <section
         class="pausa-conteudo"
         role="dialog"
         aria-modal="true"
         aria-labelledby="tituloPausa"
       >
+
         <h2 id="tituloPausa">PAUSADO</h2>
 
         <div id="opcoesPausa">
-          <button id="btnContinuar" type="button" class="btn-pausa">
+
+          <button
+            id="btnContinuar"
+            type="button"
+            class="btn-pausa"
+          >
             Continuar
           </button>
 
-          <button id="btnMenuPausa" type="button" class="btn-pausa">
+          <button
+            id="btnMenuPausa"
+            type="button"
+            class="btn-pausa"
+          >
             Voltar ao menu
           </button>
 
-          <button id="btnInstrucoesPausa" type="button" class="btn-pausa">
+          <button
+            id="btnInstrucoesPausa"
+            type="button"
+            class="btn-pausa"
+          >
             Instruções
           </button>
+
         </div>
+
       </section>
+
     </div>
 
-    <p id="fim" hidden>MISSÃO FRACASSADA<small>Sinal da Falcão-1 perdido.<br>Pressione R ou Enter para jogar de novo · M para o menu</small></p>
+
+    <!-- Resultados preenchidos pelo HUD -->
+    <p id="fim" hidden></p>
     <p id="vitoria" hidden></p>
+
+
+    <!-- Menu principal -->
     <div id="menu">
+
       <h1>OPERAÇÃO AURORA</h1>
-      <p class="subtitulo">O Retorno — atravesse o cinturão de asteroides</p>
-      
+
+      <p class="subtitulo">
+        O Retorno — atravesse o cinturão de asteroides
+      </p>
+
       <div class="menu-acoes">
+
         <ul id="opcoes">
+
           <li data-acao="iniciar">Iniciar</li>
+
           <li data-acao="dificuldade">
+
             <button
               type="button"
               class="seta-dificuldade"
@@ -129,7 +199,7 @@
               aria-label="Dificuldade anterior"
               tabindex="-1"
             >
-              <svg viewBox="0 0 24 24">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m15 5-7 7 7 7"/>
               </svg>
             </button>
@@ -145,20 +215,29 @@
               aria-label="Próxima dificuldade"
               tabindex="-1"
             >
-              <svg viewBox="0 0 24 24">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 5 7 7-7 7"/>
               </svg>
             </button>
 
           </li>
+
           <li data-acao="historia">História</li>
+
           <li data-acao="instrucoes">Instruções</li>
+
         </ul>
-        <div id="difInfo" aria-hidden="true"></div>  
+
+        <div id="difInfo" aria-hidden="true"></div>
+
       </div>
 
     </div>
+
+
+    <!-- Tela de história -->
     <div id="historia" hidden>
+
       <section class="historia-conteudo">
 
         <h2 id="tituloHistoria">HISTÓRIA</h2>
@@ -169,17 +248,40 @@
 
         <div class="historia-texto">
 
-          <p>Durante uma missão de exploração em um sistema planetário desconhecido, a nave-mãe Aurora foi surpreendida por uma tempestade de partículas que interrompeu suas comunicações com as pequenas naves de reconhecimento.</p>
+          <p>
+            Durante uma missão de exploração em um sistema planetário
+            desconhecido, a nave-mãe Aurora foi surpreendida por uma
+            tempestade de partículas que interrompeu suas comunicações
+            com as pequenas naves de reconhecimento.
+          </p>
 
-          <p>A Falcão-1 conseguiu atravessar a região mais instável da tempestade, mas acabou isolada do restante da frota.</p>
+          <p>
+            A Falcão-1 conseguiu atravessar a região mais instável
+            da tempestade, mas acabou isolada do restante da frota.
+          </p>
 
-          <p>Com os sistemas de navegação parcialmente comprometidos e uma reserva limitada de energia, você recebe um último sinal de localização da Aurora.</p>
+          <p>
+            Com os sistemas de navegação parcialmente comprometidos
+            e uma reserva limitada de energia, você recebe um último
+            sinal de localização da Aurora.
+          </p>
 
-          <p>Entre sua posição e a nave-mãe existe um extenso cinturão de asteroides, formado pelos fragmentos de antigos corpos celestes.</p>
+          <p>
+            Entre sua posição e a nave-mãe existe um extenso cinturão
+            de asteroides, formado pelos fragmentos de antigos
+            corpos celestes.
+          </p>
 
-          <p>A única possibilidade de retorno é atravessar esse caminho e alcançar o hangar da Aurora antes que o sinal desapareça.</p>
+          <p>
+            A única possibilidade de retorno é atravessar esse
+            caminho e alcançar o hangar da Aurora antes que
+            o sinal desapareça.
+          </p>
 
-          <p>Não há uma segunda rota. Apenas você, sua nave e o espaço desconhecido.</p>
+          <p>
+            Não há uma segunda rota. Apenas você, sua nave
+            e o espaço desconhecido.
+          </p>
 
         </div>
 
@@ -192,14 +294,20 @@
         </button>
 
       </section>
+
     </div>
+
+
+    <!-- Tela compartilhada de instruções -->
     <div id="instrucoes" hidden>
+
       <section
         class="instrucoes-conteudo"
         role="dialog"
         aria-modal="true"
         aria-labelledby="tituloInstrucoes"
       >
+
         <h2 id="tituloInstrucoes">INSTRUÇÕES</h2>
 
         <p class="instrucoes-subtitulo">
@@ -207,6 +315,7 @@
         </p>
 
         <div class="teclado-container">
+
           <svg
             id="tecladoInstrucoes"
             xmlns="http://www.w3.org/2000/svg"
@@ -214,9 +323,11 @@
             role="img"
             aria-label="Diagrama das teclas de controle do jogo"
           ></svg>
+
         </div>
 
         <div class="instrucoes-complementares">
+
           <p>
             <strong>Durante a partida:</strong>
             WASD ou setas para mover,
@@ -241,6 +352,7 @@
             Esc ou Enter para sair das instruções.
             Backspace também fecha a história.
           </p>
+
         </div>
 
         <button
@@ -250,10 +362,18 @@
         >
           Voltar
         </button>
+
       </section>
+
     </div>
+
+
+    <!-- Mensagens de erro de inicialização -->
     <pre id="erro" hidden></pre>
+
   </main>
+
   <script type="module" src="src/main.js"></script>
 </body>
+
 </html>

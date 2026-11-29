@@ -1,0 +1,221 @@
+/* ==================================================
+   SETAS LATERAIS
+   ================================================== */
+
+.seta-dificuldade {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 32px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+
+  color: #b9f3ff;
+
+  cursor: pointer;
+  visibility: hidden;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+
+/* Exibe as setas somente quando a opção está selecionada. */
+
+#opcoes li.sel .seta-dificuldade {
+  visibility: visible;
+}
+
+.seta-dificuldade svg {
+  width: 24px;
+  height: 24px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seta-dificuldade:hover {
+  background: rgba(91, 214, 255, 0.15);
+  color: #ffffff;
+
+  transform: scale(1.12);
+}
+
+.seta-dificuldade:active {
+  transform: scale(0.95);
+}
+
+
+/* ==================================================
+   CORES DOS NÍVEIS DE DIFICULDADE
+   ================================================== */
+
+#difNome[data-nivel="facil"] {
+  color: #4dffa0;
+}
+
+#difNome[data-nivel="normal"] {
+  color: #63d9ef;
+}
+
+#difNome[data-nivel="dificil"] {
+  color: #ff8a8a;
+}
+
+
+/* ==================================================
+   PAINEL DE INFORMAÇÕES
+   ================================================== */
+
+#difInfo {
+  position: absolute;
+
+  top: calc(100% + 14px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+
+  margin: 0;
+  padding: 12px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20, 34, 56, 0.85),
+    rgba(8, 14, 28, 0.92)
+  );
+
+  border: 1px solid rgba(116, 196, 255, 0.25);
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 18px rgba(43, 122, 184, 0.12),
+    0 8px 18px rgba(0, 0, 0, 0.25);
+
+  font-family: var(--ui-fonte);
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.15s ease;
+}
+
+
+/* Exibe o painel somente quando a dificuldade está selecionada. */
+
+#difInfo.visivel {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+/* ==================================================
+   INDICADORES DO PAINEL
+   ================================================== */
+
+/* Organiza o ícone, o valor e a legenda de cada indicador. */
+
+.dif-item {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 5px;
+
+  min-height: 0;
+}
+
+
+/* Ícones dos indicadores. */
+
+.dif-icone {
+  width: 18px;
+  height: 18px;
+
+  fill: none;
+  stroke: #8edfff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* Cores específicas dos indicadores de vida e pontuação. */
+
+.dif-item:first-child .dif-icone {
+  stroke: #ff6f8f;
+}
+
+.dif-item:last-child .dif-icone {
+  stroke: #ffd479;
+}
+
+
+/* Valores dos indicadores. */
+
+.dif-valor {
+  color: var(--ui-texto);
+
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+
+/* Legendas dos indicadores. */
+
+.dif-label {
+  grid-column: 1 / -1;
+
+  color: var(--ui-texto-secundario);
+
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+@media (max-width: 700px), (max-height: 650px) {
+  #difInfo {
+    top: calc(100% + 8px);
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .dif-icone {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dif-valor {
+    font-size: 13px;
+  }
+
+  .dif-label {
+    font-size: 10px;
+  }
+}

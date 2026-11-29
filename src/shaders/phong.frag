@@ -1,106 +1,194 @@
 #version 300 es
 precision highp float;
 
+// Atributos recebidos do Vertex Shader.
 in vec3 vPosMundo;
 in vec3 vNormal;
 in vec2 vUV;
 in vec3 vCor;
 
-uniform vec3 uCor;       // cor do material
-uniform vec3 uCamPos;    // posição da câmera (para o brilho especular)
-uniform float uBrilho;   // "shininess": quanto maior, menor e mais intenso o brilho
-uniform float uKs;       // intensidade do especular do material
-uniform float uNeblinaIni; // distância em que a neblina começa
-uniform float uNeblinaFim; // distância em que o objeto some por completo
-uniform vec3 uFundo;      // cor do fundo: a neblina de distância mistura os objetos com ela
-uniform float uUsaNeblina; // 0.0 para o céu (sol e planetas distantes não somem na neblina)
-uniform float uSemLuz;   // 1.0 = objeto que emite luz própria (estrelas, partículas)
-uniform float uAmbiente; // quanto de luz ambiente o material recebe
-uniform sampler2D uTextura;   // a textura (imagem "colada" no objeto)
-uniform float uUsaCorVertice; // 1.0 = usa a cor de cada vértice (do .mtl) multiplicada por uCor
-uniform float uUsaTextura;    // 1.0 = cor vem da textura; 0.0 = cor sólida (uCor)
+// Material e iluminação.
+uniform vec3 uCor;
+uniform vec3 uCamPos;
+uniform float uBrilho;
+uniform float uKs;
+uniform float uAmbiente;
+uniform float uSemLuz;
 uniform float uEmissaoMotor;
 
-// Luz 1: HOLOFOTE preso à nave (cone de luz apontando para frente)
-uniform vec3 uHoloPos;
-uniform vec3 uHoloDir;     // direção em que o holofote aponta (unitária)
-uniform vec3 uHoloCor;
-uniform float uHoloCosInt; // cosseno do ângulo interno (luz plena)
-uniform float uHoloCosExt; // cosseno do ângulo externo (luz zero)
+// Texturização e cores dos vértices.
+uniform sampler2D uTextura;
+uniform float uUsaCorVertice;
+uniform float uUsaTextura;
 
-// Luz 2: SOL DISTANTE (direcional: só tem direção, sem posição)
-uniform vec3 uSolDir;      // unitária, aponta DO objeto PARA o sol
+// Neblina.
+uniform float uNeblinaIni;
+uniform float uNeblinaFim;
+uniform vec3 uFundo;
+uniform float uUsaNeblina;
+
+// Holofote da nave: luz pontual limitada por um cone.
+uniform vec3 uHoloPos;
+uniform vec3 uHoloDir;
+uniform vec3 uHoloCor;
+uniform float uHoloCosInt;
+uniform float uHoloCosExt;
+
+// Sol: luz direcional.
+uniform vec3 uSolDir;
 uniform vec3 uSolCor;
 
-// Luz 3: LUZ DE EXPLOSÃO (pontual, forte e curta)
+// Explosão: luz pontual temporária.
 uniform vec3 uExplPos;
-uniform vec3 uExplCor;     // já multiplicada pela intensidade (0 = apagada)
+uniform vec3 uExplCor;
 
+// Cor final do fragmento.
 out vec4 FragColor;
 
-// Difusa + especular de UMA luz. L = direção do pixel até a luz (unitária).
+
+/**
+ * Calcula as componentes difusa e especular de uma fonte de luz.
+ * N: normal, V: direção da câmera, L: direção da luz.
+ */
 vec3 phong(vec3 N, vec3 V, vec3 L, vec3 luzCor, vec3 base) {
-    float dif = max(dot(N, L), 0.0);                       // difusa (Lambert)
-    vec3 R = reflect(-L, N);                                // direção do reflexo
-    float esp = (dif > 0.0) ? pow(max(dot(R, V), 0.0), uBrilho) : 0.0;   // especular
+    // Componente difusa (Lambert).
+    float dif = max(dot(N, L), 0.0);
+
+    // Direção da reflexão.
+    vec3 R = reflect(-L, N);
+
+    // Componente especular.
+    float esp = (dif > 0.0)
+        ? pow(max(dot(R, V), 0.0), uBrilho)
+        : 0.0;
+
     return dif * base * luzCor + esp * uKs * luzCor;
 }
 
-void main() {
-    // NEBLINA: quanto mais longe da câmera, mais o objeto se funde com o fundo.
-    // Faz os planetas "emergirem do escuro" em vez de aparecerem de repente.
-    float neblina = uUsaNeblina * smoothstep(uNeblinaIni, uNeblinaFim, length(uCamPos - vPosMundo));
 
+void main() {
+    // Calcula a intensidade da neblina pela distância da câmera.
+    float neblina = uUsaNeblina * smoothstep(
+        uNeblinaIni,
+        uNeblinaFim,
+        length(uCamPos - vPosMundo)
+    );
+
+
+    // ---------- Objetos emissivos ----------
+
+    // Objetos com luz própria não recebem iluminação de Phong.
     if (uSemLuz > 0.5) {
-        // objeto que emite luz: cor própria (ou a textura, no caso do Sol, vezes uCor)
-        vec3 emitida = (uUsaTextura > 0.5) ? texture(uTextura, vUV).rgb * uCor : uCor;
-        FragColor = vec4(mix(emitida, uFundo, neblina), 1.0);
+        vec3 emitida = (uUsaTextura > 0.5)
+            ? texture(uTextura, vUV).rgb * uCor
+            : uCor;
+
+        FragColor = vec4(
+            mix(emitida, uFundo, neblina),
+            1.0
+        );
+
         return;
     }
+
+
+    // ---------- Material e luz ambiente ----------
 
     vec3 N = normalize(vNormal);
     vec3 V = normalize(uCamPos - vPosMundo);
 
-    // AMBIENTE: luz de fundo constante (o espaço nunca é preto total)
-    // cor-base do pixel: lida da textura (usando o UV) ou a cor sólida do material
-    vec3 base = (uUsaTextura > 0.5) ? texture(uTextura, vUV).rgb
-              : (uUsaCorVertice > 0.5) ? vCor * uCor : uCor;
+    // Seleciona a cor da textura, do vértice ou do material.
+    vec3 base = (uUsaTextura > 0.5)
+        ? texture(uTextura, vUV).rgb
+        : (uUsaCorVertice > 0.5)
+            ? vCor * uCor
+            : uCor;
+
     vec3 cor = uAmbiente * base;
 
-    // SOL: sem atenuação, vem sempre da mesma direção
-    cor += phong(N, V, normalize(uSolDir), uSolCor, base);
 
-    // HOLOFOTE: pontual com atenuação, limitada por um cone
+    // ---------- Luz direcional do Sol ----------
+
+    // A luz direcional não sofre atenuação pela distância.
+    cor += phong(
+        N,
+        V,
+        normalize(uSolDir),
+        uSolCor,
+        base
+    );
+
+
+    // ---------- Holofote da nave ----------
+
     vec3 Lh = uHoloPos - vPosMundo;
     float dh = length(Lh);
-    Lh = Lh / dh;
-    float theta = dot(-Lh, normalize(uHoloDir));            // ângulo em relação ao eixo do cone
-    float cone = clamp((theta - uHoloCosExt) / (uHoloCosInt - uHoloCosExt), 0.0, 1.0);
-    float attH = 1.0 / (1.0 + 0.01 * dh + 0.0015 * dh * dh);
-    cor += cone * attH * phong(N, V, Lh, uHoloCor, base);
 
-    
-    // EXPLOSÃO: luz pontual
+    // Evita divisão por zero.
+    Lh = Lh / max(dh, 0.0001);
+
+    // Calcula a intensidade dentro do cone de iluminação.
+    float theta = dot(-Lh, normalize(uHoloDir));
+
+    float cone = clamp(
+        (theta - uHoloCosExt) /
+        (uHoloCosInt - uHoloCosExt),
+        0.0,
+        1.0
+    );
+
+    // Atenuação pela distância ao holofote.
+    float attH = 1.0 / (
+        1.0 + 0.01 * dh + 0.0015 * dh * dh
+    );
+
+    cor += cone * attH * phong(
+        N,
+        V,
+        Lh,
+        uHoloCor,
+        base
+    );
+
+
+    // ---------- Luz da explosão ----------
+
     vec3 Le = uExplPos - vPosMundo;
     float de = length(Le);
-    Le = Le / de;
 
+    Le = Le / max(de, 0.0001);
+
+    // Atenuação pela distância à explosão.
     float attE = 1.0 / (1.0 + 0.05 * de * de);
-    cor += attE * phong(N, V, Le, uExplCor, base);
 
-    // Brilho emissivo dos motores da X-wing
+    cor += attE * phong(
+        N,
+        V,
+        Le,
+        uExplCor,
+        base
+    );
+
+
+    // ---------- Emissão dos motores ----------
+
     if (uEmissaoMotor > 0.0 && uUsaCorVertice > 0.5) {
         vec3 corMaterialMotor = vec3(0.83, 0.25, 0.32);
 
+        // Identifica os motores pela cor do material.
         if (distance(vCor, corMaterialMotor) < 0.02) {
             vec3 emissao = vec3(0.70, 0.18, 0.10);
+
             cor += emissao * uEmissaoMotor;
         }
     }
 
+
+    // ---------- Cor final ----------
+
+    // Mistura a cor iluminada com a cor de fundo pela neblina.
     FragColor = vec4(
         mix(cor, uFundo, neblina),
         1.0
     );
 }
-

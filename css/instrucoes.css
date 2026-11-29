@@ -1,0 +1,144 @@
+/* ==================================================
+   REPRESENTAÇÃO DO TECLADO
+   ================================================== */
+
+.teclado-container {
+  width: 100%;
+  max-width: 1000px;
+
+  overflow-x: auto;
+}
+
+#tecladoInstrucoes {
+  display: block;
+
+  width: 100%;
+  min-width: 650px;
+  height: auto;
+  margin: 0 auto;
+
+  user-select: none;
+}
+
+
+/* Estrutura externa do teclado. */
+
+.teclado-base {
+  fill: rgba(12, 22, 36, 0.95);
+  stroke: #36546b;
+  stroke-width: 1.5px;
+}
+
+
+/* ==================================================
+   TECLAS
+   ================================================== */
+
+/* Teclas não utilizadas pelo jogo. */
+
+.tecla-svg rect {
+  fill: #111d2b;
+  stroke: #2a3d50;
+  stroke-width: 1px;
+}
+
+.tecla-svg text {
+  fill: #657d92;
+
+  font-family: var(--ui-fonte);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* Destaca as teclas utilizadas pelo jogo. */
+
+.tecla-destacada rect {
+  fill: #1b3b51;
+  stroke: #63d9ef;
+  stroke-width: 1.5px;
+
+  filter: drop-shadow(
+    0 0 4px rgba(99, 217, 239, 0.25)
+  );
+}
+
+.tecla-destacada text {
+  fill: #d6f7ff;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   CONEXÕES E LEGENDAS
+   ================================================== */
+
+/* Linhas que conectam as teclas às descrições. */
+
+.teclado-conexao {
+  fill: none;
+  stroke: #4c7995;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  opacity: 0.8;
+}
+
+.teclado-ponto {
+  fill: #63d9ef;
+}
+
+
+/* Títulos das ações. */
+
+.teclado-acao {
+  fill: #e1f4ff;
+
+  font-family: var(--ui-fonte);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* Descrições dos comandos. */
+
+.teclado-descricao {
+  fill: #8faec3;
+
+  font-family: var(--ui-fonte-tecnica);
+  font-size: 12px;
+}
+
+
+/* ==================================================
+   INFORMAÇÕES COMPLEMENTARES
+   ================================================== */
+
+.instrucoes-complementares {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 850px;
+
+  margin: 10px 0 20px;
+  padding: 14px 20px;
+
+  border-top: 1px solid rgba(116, 196, 255, 0.22);
+
+  text-align: center;
+}
+
+.instrucoes-complementares p {
+  margin: 6px 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: var(--ui-texto-secundario);
+}
+
+.instrucoes-complementares strong {
+  color: #b9f3ff;
+  font-weight: 600;
+}
