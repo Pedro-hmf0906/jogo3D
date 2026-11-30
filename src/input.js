@@ -19,14 +19,7 @@ export class Teclado {
     this.pressionadas = new Set();
 
     alvo.addEventListener('keydown', (e) => {
-      // Preserva a ativação dos botões pela tecla Espaço.
-      if (
-        e.code === 'Space' &&
-        e.target instanceof HTMLButtonElement
-      ) {
-        return;
-      }
-
+      
       // Impede o comportamento padrão das teclas do jogo.
       if (TECLAS_DO_JOGO.has(e.code)) {
         e.preventDefault();

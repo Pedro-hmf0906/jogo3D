@@ -4,10 +4,9 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const TECLAS_DESTACADAS = new Set([
   'Esc',
-  '1', '2', '3',
   'W', 'A', 'S', 'D',
   'R', 'N', 'M',
-  'Espaço', 'Enter', 'Backspace',
+  'Espaço', 'Enter',
   '↑', '↓', '←', '→',
 ]);
 
@@ -230,22 +229,14 @@ export function montarTeclado() {
     // Legendas superiores.
     {
       tecla: 'Esc',
-      x: 115,
+      x: 155,
       titulo: 'Pausar / Continuar',
       descricao: 'Também retorna',
     },
 
     {
-      tecla: '2',
-      x: 305,
-      titulo: 'Dificuldade',
-      descricao: '1 · 2 · 3 no menu',
-      via: 86,
-    },
-
-    {
       tecla: 'R',
-      x: 465,
+      x: 500,
       titulo: 'Jogar novamente',
       descricao: 'Após o fim da missão',
       via: 76,
@@ -253,18 +244,10 @@ export function montarTeclado() {
 
     {
       tecla: 'Enter',
-      x: 680,
+      x: 845,
       titulo: 'Confirmar / Reiniciar',
-      descricao: 'Enter',
+      descricao: 'Também retorna',
       via: 70,
-    },
-
-    {
-      tecla: 'Backspace',
-      x: 895,
-      titulo: 'Voltar',
-      descricao: 'Na tela de história',
-      via: 90,
     },
 
 
@@ -300,7 +283,7 @@ export function montarTeclado() {
       tecla: 'M',
       x: 700,
       titulo: 'Menu principal',
-      descricao: 'Pausa ou fim',
+      descricao: 'Após o fim da missão',
       superior: false,
       via: 384,
     },

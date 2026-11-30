@@ -246,11 +246,6 @@ export function criarControlePartida(jogo, menu) {
         return;
       }
 
-      // M retorna diretamente ao menu.
-      if (e.code === 'KeyM' && !e.repeat) {
-        voltarAoMenu();
-        return;
-      }
 
 
       // Controles da tela de instruções.

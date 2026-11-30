@@ -87,8 +87,7 @@ export class Hud {
       el.classList.toggle('vazio', i >= jogo.vidas);
     });
 
-    hudPontos.textContent = String(jogo.pontos)
-      .padStart(4, '0');
+    hudPontos.textContent = String(jogo.pontos);
 
     this.atualizarResultado(jogo);
   }
@@ -148,7 +147,7 @@ export class Hud {
     }
 
     caixa.querySelector('.resultado-score-valor')
-      .textContent = String(jogo.pontos).padStart(4, '0');
+      .textContent = String(jogo.pontos);
 
     this.resultado = estado;
   }

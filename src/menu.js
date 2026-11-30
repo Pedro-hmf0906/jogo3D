@@ -154,8 +154,7 @@ export class Menu {
     ) {
       const voltar =
         e.code === 'Enter' ||
-        e.code === 'Escape' ||
-        (this.tela === 'historia' && e.code === 'Backspace');
+        e.code === 'Escape';
 
       if (voltar) {
         e.preventDefault();
@@ -195,18 +194,6 @@ export class Menu {
         if (this.acaoAtual === 'dificuldade') {
           this.mudarDificuldade(+1);
         }
-        break;
-
-      case 'Digit1':
-        this.jogo.definirDificuldade('facil');
-        break;
-
-      case 'Digit2':
-        this.jogo.definirDificuldade('normal');
-        break;
-
-      case 'Digit3':
-        this.jogo.definirDificuldade('dificil');
         break;
 
       case 'Enter':
@@ -249,10 +236,6 @@ export class Menu {
     switch (this.acaoAtual) {
       case 'iniciar':
         this.jogo.iniciar(this.jogo.dificuldade);
-        break;
-
-      case 'dificuldade':
-        this.mudarDificuldade(+1);
         break;
 
       case 'historia':
