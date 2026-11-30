@@ -44,6 +44,7 @@ desconhecido.
 
 | Recurso | Acesso |
 | --- | --- |
+| Jogo online | [Operação Aurora — O Retorno](https://pedro-hmf0906.github.io/jogo3D/) |
 | Apresentação | [Slides do projeto](LINK_DOS_SLIDES) |
 | Vídeo | [Vídeo demonstrativo](LINK_DO_VIDEO) |
 
@@ -470,6 +471,13 @@ de código e a evolução do projeto.
 | `dificuldade.css` | Seleção e painel de dificuldade |
 | `instrucoes.css` | Aparência do teclado ilustrativo |
 | `resultado.css` | Telas de vitória e derrota |
+
+
+### Execução online
+
+O jogo pode ser acessado diretamente pelo navegador:
+
+[Operação Aurora — O Retorno](https://pedro-hmf0906.github.io/jogo3D/)
 
 
 ## Instalação e execução
