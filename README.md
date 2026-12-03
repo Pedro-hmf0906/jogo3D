@@ -45,8 +45,8 @@ desconhecido.
 | Recurso | Acesso |
 | --- | --- |
 | Jogo online | [Operação Aurora — O Retorno](https://pedro-hmf0906.github.io/jogo3D/) |
-| Apresentação | [Slides do projeto](LINK_DOS_SLIDES) |
-| Vídeo | [Vídeo demonstrativo](LINK_DO_VIDEO) |
+| Apresentação | [Slides do projeto](https://drive.google.com/file/d/1s6qT9szyw0LwrwgMp0Htry8hC1tcR-z6/view?usp=sharing) |
+| Vídeo | [Vídeo demonstrativo](https://drive.google.com/file/d/15Z7QE2ADjgmIkRzqwQem9NdmclQdYVIY/view?usp=sharing) |
 
 
 ## Jogabilidade
